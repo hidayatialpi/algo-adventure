@@ -1,0 +1,3354 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ALGO ADVENTURE – Petualangan Menaklukkan Algoritma &amp; Pseudocode</title>
+  <style>
+    /* =====================================================================
+       PALET WARNA, TIPOGRAFI LURING & RESET DASAR (100% OFFLINE TANPA CDN)
+       ===================================================================== */
+    :root {
+      --navy-deep: #04091e;
+      --navy-mid: #0a153a;
+      --navy-card: rgba(11, 22, 62, 0.86);
+      --electric: #2563eb;
+      --electric-bright: #3b82f6;
+      --purple: #7c3aed;
+      --purple-light: #c084fc;
+      --cyan: #06b6d4;
+      --cyan-light: #67e8f9;
+      --mint: #34d399;
+      --mint-pastel: #a7f3d0;
+      --gold: #fbbf24;
+      --rose: #fb7185;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border-soft: rgba(103, 232, 249, 0.28);
+      --font-display: 'Orbitron', 'Trebuchet MS', 'Segoe UI', 'Arial Black', sans-serif;
+      --font-body: 'Poppins', 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-glow: 0 12px 36px rgba(6, 182, 212, 0.18);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: var(--font-body);
+      color: var(--text-main);
+      background:
+        radial-gradient(circle at 15% 15%, rgba(124, 58, 237, 0.32), transparent 42%),
+        radial-gradient(circle at 85% 20%, rgba(6, 182, 212, 0.28), transparent 40%),
+        radial-gradient(circle at 50% 85%, rgba(37, 99, 235, 0.25), transparent 48%),
+        linear-gradient(160deg, #030719 0%, #091336 45%, #110c33 100%);
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    h1, h2, h3, h4, p, ul, ol, figure { margin: 0; }
+    ul, ol { padding-left: 1.25rem; }
+    button, input, textarea, select { font-family: inherit; color: inherit; }
+    button { cursor: pointer; border: none; background: transparent; }
+    svg { display: block; }
+    .hidden { display: none !important; }
+
+    /* Latar Grid Digital & Partikel Kanvas */
+    #bg-grid {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(34, 211, 238, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(168, 85, 247, 0.06) 1px, transparent 1px);
+      background-size: 46px 46px;
+      mask-image: radial-gradient(circle at 50% 35%, #000 35%, transparent 90%);
+      -webkit-mask-image: radial-gradient(circle at 50% 35%, #000 35%, transparent 90%);
+    }
+
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* =====================================================================
+       STRUKTUR UTAMA: HEADER HUD, STAGE SLIDE, PANDUAN ALGO & FOOTER NAV
+       ===================================================================== */
+    .app-shell {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header HUD */
+    .hud-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(5, 11, 34, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(34, 211, 238, 0.25);
+      padding: 0.65rem 1rem;
+    }
+    .hud-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-decoration: none;
+      color: #fff;
+      cursor: pointer;
+    }
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--cyan), var(--electric), var(--purple));
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+      box-shadow: 0 0 18px rgba(34, 211, 238, 0.4);
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      background: linear-gradient(90deg, #67e8f9, #a5f3fc, #d8b4fe);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .brand-sub {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      display: block;
+    }
+    .hud-stats {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.35rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: rgba(15, 28, 72, 0.9);
+      border: 1px solid rgba(103, 232, 249, 0.3);
+      white-space: nowrap;
+    }
+    .pill-gold { border-color: rgba(251, 191, 36, 0.45); color: #fde68a; }
+    .pill-mint { border-color: rgba(52, 211, 153, 0.45); color: #a7f3d0; }
+    .pill-purple { border-color: rgba(192, 132, 252, 0.45); color: #e9d5ff; }
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.38rem 0.7rem;
+      border-radius: 10px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: rgba(30, 41, 82, 0.9);
+      border: 1px solid rgba(103, 232, 249, 0.35);
+      color: #e2e8f0;
+      transition: transform 0.15s, border-color 0.15s, background 0.15s;
+    }
+    .icon-btn:hover { transform: translateY(-1px); border-color: #67e8f9; background: rgba(37, 99, 235, 0.4); }
+    .icon-btn.is-off { border-color: rgba(251, 113, 133, 0.45); color: #fecdd3; background: rgba(76, 5, 25, 0.55); }
+
+    /* Bilah Progres Tipis */
+    .progress-track {
+      max-width: 1180px;
+      margin: 0.45rem auto 0;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(30, 41, 59, 0.9);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 5%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--cyan), var(--electric-bright), var(--purple-light));
+      transition: width 0.35s ease;
+    }
+
+    /* Area Slide */
+    .stage {
+      flex: 1;
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1.25rem 1rem 8.5rem;
+    }
+
+    .holo-card {
+      background: linear-gradient(155deg, rgba(14, 26, 72, 0.92), rgba(10, 18, 52, 0.94));
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 1.4rem;
+      box-shadow: 0 18px 42px rgba(2, 6, 23, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      animation: slideIn 0.32s ease;
+    }
+    @media (min-width: 640px) {
+      .holo-card { padding: 1.85rem; }
+    }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .sub-card {
+      background: rgba(7, 15, 42, 0.72);
+      border: 1px solid rgba(103, 232, 249, 0.2);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+    }
+    .sub-card-purple { border-color: rgba(192, 132, 252, 0.32); background: rgba(39, 12, 74, 0.35); }
+    .sub-card-mint { border-color: rgba(52, 211, 153, 0.36); background: rgba(6, 56, 44, 0.35); }
+    .sub-card-gold { border-color: rgba(251, 191, 36, 0.36); background: rgba(69, 26, 3, 0.32); }
+    .sub-card-rose { border-color: rgba(251, 113, 133, 0.36); background: rgba(76, 5, 25, 0.32); }
+
+    /* Judul & Badge */
+    .slide-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #67e8f9;
+      background: rgba(6, 182, 212, 0.16);
+      border: 1px solid rgba(103, 232, 249, 0.4);
+      padding: 0.28rem 0.72rem;
+      border-radius: 999px;
+      margin-bottom: 0.65rem;
+    }
+    .slide-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 3.2vw, 2.2rem);
+      font-weight: 900;
+      line-height: 1.2;
+      margin-bottom: 0.45rem;
+      background: linear-gradient(90deg, #ffffff, #a5f3fc, #d8b4fe);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5.2vw, 3.5rem);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: 0.04em;
+      background: linear-gradient(90deg, #67e8f9, #60a5fa, #c084fc);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 32px rgba(6, 182, 212, 0.25);
+    }
+    .lead { color: #cbd5e1; font-size: 0.96rem; line-height: 1.65; }
+    .small { font-size: 0.84rem; color: #cbd5e1; }
+    .muted { font-size: 0.78rem; color: var(--text-muted); }
+
+    /* Grid Responsif */
+    .grid-2, .grid-3, .grid-5, .hero-grid {
+      display: grid;
+      gap: 1rem;
+      margin-top: 1.1rem;
+    }
+    .grid-2 { grid-template-columns: 1fr; }
+    .grid-3 { grid-template-columns: 1fr; }
+    .grid-5 { grid-template-columns: repeat(2, 1fr); }
+    .hero-grid { grid-template-columns: 1fr; align-items: center; gap: 1.5rem; }
+    @media (min-width: 700px) {
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+      .grid-5 { grid-template-columns: repeat(5, 1fr); }
+      .hero-grid { grid-template-columns: 1.25fr 0.95fr; }
+    }
+
+    .row-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 0.65rem; }
+    .mt-1 { margin-top: 0.45rem; }
+    .mt-2 { margin-top: 0.8rem; }
+    .mt-3 { margin-top: 1.15rem; }
+    .mt-4 { margin-top: 1.5rem; }
+
+    /* Tombol 3D Timbul */
+    .btn-3d {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.84rem;
+      letter-spacing: 0.04em;
+      padding: 0.72rem 1.2rem;
+      border-radius: 13px;
+      color: #fff;
+      background: linear-gradient(180deg, #06b6d4 0%, #0284c7 100%);
+      border: 1px solid rgba(165, 243, 252, 0.55);
+      box-shadow: 0 5px 0 #075985, 0 10px 20px rgba(6, 182, 212, 0.28);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s;
+      min-height: 44px;
+    }
+    .btn-3d:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.08); }
+    .btn-3d:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #075985, 0 4px 10px rgba(6, 182, 212, 0.22);
+    }
+    .btn-3d:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-purple {
+      background: linear-gradient(180deg, #a855f7 0%, #7c3aed 100%);
+      border-color: rgba(233, 213, 255, 0.55);
+      box-shadow: 0 5px 0 #4c1d95, 0 10px 20px rgba(124, 58, 237, 0.3);
+    }
+    .btn-purple:active:not(:disabled) { box-shadow: 0 2px 0 #4c1d95; }
+    .btn-mint {
+      background: linear-gradient(180deg, #34d399 0%, #059669 100%);
+      border-color: rgba(167, 243, 208, 0.65);
+      box-shadow: 0 5px 0 #065f46, 0 10px 20px rgba(16, 185, 129, 0.26);
+      color: #032219;
+    }
+    .btn-mint:active:not(:disabled) { box-shadow: 0 2px 0 #065f46; }
+    .btn-gold {
+      background: linear-gradient(180deg, #fbbf24 0%, #d97706 100%);
+      border-color: rgba(254, 243, 199, 0.7);
+      box-shadow: 0 5px 0 #92400e, 0 10px 20px rgba(245, 158, 11, 0.25);
+      color: #1f1300;
+    }
+    .btn-gold:active:not(:disabled) { box-shadow: 0 2px 0 #92400e; }
+    .btn-rose {
+      background: linear-gradient(180deg, #fb7185 0%, #e11d48 100%);
+      border-color: rgba(254, 205, 211, 0.6);
+      box-shadow: 0 5px 0 #881337, 0 10px 20px rgba(225, 29, 72, 0.25);
+    }
+    .btn-slate {
+      background: linear-gradient(180deg, #334155 0%, #1e293b 100%);
+      border-color: rgba(148, 163, 184, 0.45);
+      box-shadow: 0 4px 0 #0f172a;
+    }
+    .btn-sm { padding: 0.48rem 0.85rem; font-size: 0.76rem; min-height: 36px; border-radius: 10px; }
+    .btn-lg { padding: 0.92rem 1.7rem; font-size: 0.98rem; }
+
+    /* Input & Code */
+    .field-label { display: block; font-size: 0.78rem; font-weight: 600; color: #a5f3fc; margin-bottom: 0.3rem; }
+    .field-input, .field-textarea, .field-select {
+      width: 100%;
+      padding: 0.68rem 0.85rem;
+      border-radius: 11px;
+      background: rgba(3, 8, 28, 0.88);
+      border: 1px solid rgba(103, 232, 249, 0.35);
+      color: #f8fafc;
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .field-input:focus, .field-textarea:focus, .field-select:focus {
+      border-color: #67e8f9;
+      box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.2);
+    }
+    .field-textarea { resize: vertical; min-height: 110px; font-family: Consolas, 'Courier New', monospace; font-size: 0.88rem; line-height: 1.5; }
+
+    .code-box {
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 0.85rem;
+      line-height: 1.65;
+      background: rgba(2, 6, 23, 0.92);
+      border: 1px solid rgba(103, 232, 249, 0.3);
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
+      color: #e2e8f0;
+      overflow-x: auto;
+      white-space: pre-wrap;
+    }
+    .kw { color: #c084fc; font-weight: 700; }
+    .fn { color: #67e8f9; font-weight: 700; }
+    .num { color: #fde68a; }
+    .str { color: #6ee7b7; }
+    .cm { color: #64748b; font-style: italic; }
+
+    /* Robot ALGO Animasi 3D SVG */
+    .robot-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+    }
+    .algo-svg {
+      width: 210px;
+      height: 210px;
+      filter: drop-shadow(0 18px 28px rgba(6, 182, 212, 0.38));
+      animation: floatBot 3.2s ease-in-out infinite;
+    }
+    .algo-svg.sm { width: 130px; height: 130px; }
+    @keyframes floatBot {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-9px); }
+    }
+    .wave-arm { transform-origin: 162px 128px; animation: waveHand 1.9s ease-in-out infinite; }
+    @keyframes waveHand {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-18deg); }
+    }
+    .pulse-ring { animation: ringPulse 2.2s ease-in-out infinite; transform-origin: 100px 18px; }
+    @keyframes ringPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+
+    /* Mission Cards pada Peta */
+    .mission-tile {
+      text-align: left;
+      width: 100%;
+      padding: 1rem;
+      border-radius: 15px;
+      background: rgba(8, 18, 52, 0.88);
+      border: 1px solid rgba(103, 232, 249, 0.28);
+      transition: transform 0.16s, border-color 0.16s, box-shadow 0.16s;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .mission-tile:hover { transform: translateY(-3px); border-color: #67e8f9; box-shadow: var(--shadow-glow); }
+    .mission-tile.done { border-color: rgba(52, 211, 153, 0.7); background: rgba(6, 62, 48, 0.45); }
+
+    /* Kartu Ciri (Slide 7) */
+    .flip-card {
+      text-align: center;
+      padding: 1rem 0.75rem;
+      border-radius: 14px;
+      background: rgba(15, 29, 76, 0.9);
+      border: 2px solid rgba(103, 232, 249, 0.35);
+      min-height: 150px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      transition: transform 0.2s, border-color 0.2s, background 0.2s;
+    }
+    .flip-card:hover { transform: translateY(-3px); border-color: #c084fc; }
+    .flip-card.revealed { border-color: #34d399; background: rgba(6, 64, 52, 0.65); }
+
+    /* Grid Permainan Robot Challenge (Slide 13) */
+    .robot-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      max-width: 340px;
+      margin: 0 auto;
+    }
+    .grid-cell {
+      aspect-ratio: 1 / 1;
+      border-radius: 10px;
+      background: rgba(15, 29, 68, 0.92);
+      border: 1px solid rgba(103, 232, 249, 0.22);
+      display: grid;
+      place-items: center;
+      font-size: 1.45rem;
+      position: relative;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .grid-cell.wall { background: rgba(127, 29, 29, 0.55); border-color: rgba(251, 113, 133, 0.45); }
+    .grid-cell.goal { background: rgba(6, 95, 70, 0.55); border-color: #34d399; box-shadow: inset 0 0 14px rgba(52, 211, 153, 0.45); }
+    .grid-cell.trail { background: rgba(6, 182, 212, 0.22); border-color: rgba(34, 211, 238, 0.45); }
+    .grid-cell.bot-here { border-color: #fde68a; background: rgba(37, 99, 235, 0.55); box-shadow: 0 0 16px rgba(96, 165, 250, 0.55); }
+    .bot-arrow {
+      font-size: 1.55rem;
+      transition: transform 0.2s ease;
+      display: inline-block;
+    }
+    .cmd-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.28rem 0.55rem;
+      border-radius: 8px;
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: rgba(37, 99, 235, 0.35);
+      border: 1px solid rgba(103, 232, 249, 0.45);
+      color: #e0f2fe;
+    }
+    .cmd-chip.active { background: #fbbf24; color: #1e1b4b; border-color: #fef3c7; }
+
+    /* Drag & Drop Susun Kode (Slide 16) */
+    .drag-list { display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.75rem; }
+    .drag-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.65rem 0.85rem;
+      border-radius: 11px;
+      background: rgba(15, 29, 72, 0.92);
+      border: 1px solid rgba(103, 232, 249, 0.35);
+      cursor: grab;
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 0.86rem;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .drag-item:active { cursor: grabbing; }
+    .drag-item.over { border-color: #fbbf24; background: rgba(69, 26, 3, 0.5); }
+    .drag-item.correct-pos { border-color: #34d399; background: rgba(6, 78, 59, 0.45); }
+    .drag-controls { display: flex; gap: 0.3rem; flex-shrink: 0; }
+
+    /* Opsi Kuis */
+    .quiz-opt {
+      width: 100%;
+      text-align: left;
+      padding: 0.78rem 1rem;
+      border-radius: 12px;
+      background: rgba(15, 29, 68, 0.88);
+      border: 1px solid rgba(103, 232, 249, 0.28);
+      color: #f1f5f9;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      transition: border-color 0.15s, background 0.15s, transform 0.12s;
+    }
+    .quiz-opt:hover:not(:disabled) { border-color: #67e8f9; background: rgba(37, 99, 235, 0.28); transform: translateX(3px); }
+    .quiz-opt.is-right { border-color: #34d399; background: rgba(6, 78, 59, 0.7); color: #ecfdf5; }
+    .quiz-opt.is-wrong { border-color: #fb7185; background: rgba(136, 19, 55, 0.65); color: #ffe4e6; }
+    .opt-key {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: rgba(6, 182, 212, 0.2);
+      border: 1px solid rgba(103, 232, 249, 0.45);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-size: 0.74rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* HP Bar Final Boss */
+    .boss-bar-wrap {
+      height: 18px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(251, 113, 133, 0.5);
+      overflow: hidden;
+    }
+    .boss-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #f43f5e, #fb923c, #fde047);
+      transition: width 0.45s ease;
+    }
+
+    /* Paspor Hijau Digital (Pastel Hijau, Biru Muda, Putih & Sedikit Kuning) */
+    .passport-card {
+      background: linear-gradient(145deg, #ecfdf5 0%, #e0f2fe 58%, #fefce8 100%);
+      color: #064e3b;
+      border: 3px solid #10b981;
+      border-radius: 18px;
+      padding: 1.25rem;
+      box-shadow: 0 14px 32px rgba(16, 185, 129, 0.22);
+    }
+    .passport-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 2px dashed rgba(16, 185, 129, 0.45);
+    }
+    .passport-stamps {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.65rem;
+      margin-top: 0.9rem;
+    }
+    @media (min-width: 640px) {
+      .passport-stamps { grid-template-columns: repeat(3, 1fr); }
+    }
+    .stamp-slot {
+      border-radius: 14px;
+      padding: 0.7rem 0.55rem;
+      text-align: center;
+      border: 2px dashed #94a3b8;
+      background: rgba(255, 255, 255, 0.65);
+      color: #64748b;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .stamp-slot.earned {
+      border: 2px solid #059669;
+      background: linear-gradient(145deg, #a7f3d0, #bae6fd);
+      color: #064e3b;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.22);
+      transform: rotate(-1.5deg);
+    }
+
+    /* Tabel Perbandingan & Leaderboard */
+    .data-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    .data-table th, .data-table td {
+      padding: 0.65rem 0.75rem;
+      text-align: left;
+      border-bottom: 1px solid rgba(103, 232, 249, 0.18);
+    }
+    .data-table th {
+      font-family: var(--font-display);
+      font-size: 0.74rem;
+      letter-spacing: 0.05em;
+      color: #67e8f9;
+      background: rgba(6, 182, 212, 0.12);
+    }
+    .table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid rgba(103, 232, 249, 0.25); }
+
+    /* Bilah Panduan Suara ALGO & Navigasi Bawah */
+    .bottom-dock {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 35;
+      background: rgba(5, 10, 32, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid rgba(34, 211, 238, 0.3);
+      padding: 0.5rem 0.85rem 0.65rem;
+    }
+    .dock-inner { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 0.45rem; }
+    .algo-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      background: rgba(15, 29, 72, 0.9);
+      border: 1px solid rgba(168, 85, 247, 0.42);
+      border-radius: 12px;
+      padding: 0.42rem 0.7rem;
+    }
+    .waves { display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; flex-shrink: 0; }
+    .waves span { display: block; width: 3px; height: 5px; border-radius: 2px; background: #67e8f9; }
+    .waves.speaking span:nth-child(1) { animation: barAnim 0.6s infinite 0.0s; }
+    .waves.speaking span:nth-child(2) { animation: barAnim 0.6s infinite 0.15s; }
+    .waves.speaking span:nth-child(3) { animation: barAnim 0.6s infinite 0.3s; }
+    @keyframes barAnim {
+      0%, 100% { height: 4px; background: #67e8f9; }
+      50% { height: 14px; background: #c084fc; }
+    }
+    .caption-text {
+      flex: 1;
+      font-size: 0.78rem;
+      color: #e2e8f0;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .slide-counter {
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #a5f3fc;
+      text-align: center;
+    }
+
+    /* Toast & Modal */
+    #toast-box {
+      position: fixed;
+      top: 74px;
+      right: 16px;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      max-width: 320px;
+      pointer-events: none;
+    }
+    .toast {
+      padding: 0.65rem 0.95rem;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid #67e8f9;
+      color: #f8fafc;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+      animation: slideIn 0.2s ease;
+    }
+    .toast.success { border-color: #34d399; color: #d1fae5; background: rgba(2, 44, 34, 0.95); }
+    .toast.warning { border-color: #fbbf24; color: #fef3c7; background: rgba(69, 26, 3, 0.95); }
+    .toast.error { border-color: #fb7185; color: #ffe4e6; background: rgba(76, 5, 25, 0.95); }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: rgba(2, 6, 23, 0.8);
+      backdrop-filter: blur(6px);
+      display: grid;
+      place-items: center;
+      padding: 1rem;
+    }
+    .modal-panel {
+      width: 100%;
+      max-width: 440px;
+      background: linear-gradient(160deg, #0f1d4a, #17123b);
+      border: 1px solid rgba(103, 232, 249, 0.45);
+      border-radius: 18px;
+      padding: 1.4rem;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Visual Persegi Panjang (Slide 11) */
+    .rect-preview {
+      margin: 0.75rem auto;
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.35), rgba(168, 85, 247, 0.38));
+      border: 2px solid #67e8f9;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.82rem;
+      color: #ecfeff;
+      transition: width 0.25s, height 0.25s;
+    }
+
+    /* Star Rating Refleksi */
+    .star-btn {
+      font-size: 1.5rem;
+      color: #475569;
+      padding: 0.1rem 0.2rem;
+      transition: transform 0.12s, color 0.12s;
+    }
+    .star-btn:hover { transform: scale(1.18); }
+    .star-btn.on { color: #fbbf24; }
+
+    /* =====================================================================
+       OPTIMASI LAYAR SENTUH HP & MODE PID (PAPAN INTERAKTIF DIGITAL / IFP)
+       ===================================================================== */
+    button, .quiz-opt, .drag-item, .mission-tile, .flip-card, input[type="range"] {
+      touch-action: manipulation;
+    }
+    .icon-btn.is-active {
+      border-color: #34d399;
+      color: #ecfdf5;
+      background: rgba(6, 95, 70, 0.72);
+    }
+    .drag-item.selected-swap {
+      border-color: #fbbf24;
+      background: rgba(120, 53, 15, 0.65);
+      box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.5);
+    }
+
+    /* Mode PID: Skala besar untuk terbaca dari belakang kelas & tap jari/stylus */
+    body.pid-mode { font-size: 18px; }
+    body.pid-mode .stage { max-width: 1360px; padding-bottom: 10.5rem; }
+    body.pid-mode .hud-inner,
+    body.pid-mode .progress-track,
+    body.pid-mode .dock-inner { max-width: 1360px; }
+    body.pid-mode .btn-3d { min-height: 52px; font-size: 0.94rem; padding: 0.8rem 1.35rem; }
+    body.pid-mode .btn-sm { min-height: 46px; font-size: 0.86rem; padding: 0.6rem 1.05rem; }
+    body.pid-mode .icon-btn { min-height: 44px; font-size: 0.84rem; padding: 0.5rem 0.85rem; }
+    body.pid-mode .quiz-opt { font-size: 1rem; padding: 0.95rem 1.15rem; }
+    body.pid-mode .drag-item { font-size: 1rem; padding: 0.85rem 1rem; }
+    body.pid-mode .code-box { font-size: 0.98rem; }
+    body.pid-mode .small { font-size: 0.95rem; }
+    body.pid-mode .muted { font-size: 0.86rem; }
+    body.pid-mode .robot-grid { max-width: 420px; gap: 8px; }
+    body.pid-mode .grid-cell { font-size: 1.8rem; }
+    body.pid-mode .caption-text {
+      white-space: normal;
+      font-size: 0.9rem;
+      line-height: 1.38;
+    }
+
+    /* Slider sentuh lebih tebal agar mudah digeser jari / stylus */
+    input[type="range"] {
+      height: 36px;
+      cursor: pointer;
+    }
+
+    /* Perbaikan keterbacaan caption & ruang tombol di layar HP */
+    @media (max-width: 640px) {
+      .caption-text {
+        white-space: normal;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        line-height: 1.3;
+        font-size: 0.74rem;
+      }
+      .stage { padding-bottom: 9.8rem; }
+      .icon-btn { padding: 0.42rem 0.62rem; font-size: 0.72rem; min-height: 36px; }
+      .drag-item { font-size: 0.8rem; padding: 0.6rem 0.7rem; }
+    }
+  </style>
+</head>
+<body>
+  <div id="bg-grid" aria-hidden="true"></div>
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <!-- ==================== HEADER HUD ==================== -->
+    <header class="hud-header">
+      <div class="hud-inner">
+        <button class="brand" id="btn-home" title="Kembali ke Beranda">
+          <span class="brand-icon">🤖</span>
+          <span>
+            <span class="brand-title">ALGO ADVENTURE</span>
+            <span class="brand-sub">SMP Negeri 4 Ponorogo • Kelas IX</span>
+          </span>
+        </button>
+
+        <div class="hud-stats">
+          <span class="pill pill-gold" title="Total Poin XP">⭐ <span id="hud-points">0</span> XP</span>
+          <span class="pill pill-mint" title="Stempel Paspor">🛂 <span id="hud-stamps">0</span>/6</span>
+          <span class="pill pill-purple" title="Identitas Penjelajah">👤 <span id="hud-name">Penjelajah Digital</span></span>
+          <button class="icon-btn" id="btn-map" title="Buka Peta Misi">🗺️ Peta</button>
+          <button class="icon-btn" id="btn-voice-toggle" title="Aktif/Nonaktif Suara ALGO">🔊 Suara On</button>
+          <button class="icon-btn" id="btn-sfx-toggle" title="Aktif/Nonaktif Efek Suara">🎵 SFX</button>
+          <button class="icon-btn" id="btn-pid-toggle" title="Aktif/Nonaktif Mode Papan Interaktif Digital (Layar Besar)">🖥️ Mode PID</button>
+          <button class="icon-btn" id="btn-fullscreen" title="Tampilkan Layar Penuh">⛶ Full</button>
+        </div>
+      </div>
+      <div class="progress-track" aria-label="Kemajuan Slide">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </header>
+
+    <!-- ==================== STAGE UTAMA (20 SLIDE) ==================== -->
+    <main class="stage" id="slide-stage">
+      <noscript>
+        <div class="holo-card" style="text-align:center;">
+          <h2>JavaScript Tidak Aktif</h2>
+          <p class="lead mt-2">Aktifkan JavaScript di Google Chrome agar media pembelajaran ALGO ADVENTURE dapat berjalan.</p>
+        </div>
+      </noscript>
+      <div class="holo-card" style="text-align:center;">
+        <p class="lead">Memuat ALGO ADVENTURE...</p>
+      </div>
+    </main>
+
+    <!-- ==================== BILAH PANDUAN ALGO & NAVIGASI ==================== -->
+    <footer class="bottom-dock">
+      <div class="dock-inner">
+        <div class="algo-bar" id="algo-guide-bar">
+          <span style="font-size:1.25rem;" aria-hidden="true">🤖</span>
+          <div class="waves" id="voice-waves" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="caption-text" id="algo-caption">Halo, Penjelajah Digital! Aku ALGO dari SMP Negeri 4 Ponorogo.</div>
+          <button class="btn-3d btn-purple btn-sm" id="btn-repeat-voice" title="Ulangi Narasi Suara ALGO">🔁 Ulangi</button>
+        </div>
+        <div class="nav-bar">
+          <button class="btn-3d btn-slate btn-sm" id="btn-prev">⬅ Sebelumnya</button>
+          <div class="slide-counter">
+            <span id="hud-slide-num">1</span> / 20 • <span id="hud-slide-badge">START</span>
+          </div>
+          <button class="btn-3d btn-sm" id="btn-next">Berikutnya ➡</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Toast Notifikasi -->
+  <div id="toast-box" aria-live="polite"></div>
+
+  <!-- Modal Konfirmasi Kustom (Tanpa alert/confirm bawaan) -->
+  <div class="modal-backdrop hidden" id="confirm-modal" role="dialog" aria-modal="true">
+    <div class="modal-panel">
+      <h3 class="slide-title" style="font-size:1.2rem;" id="modal-title">Konfirmasi</h3>
+      <p class="lead mt-1" id="modal-message">Apakah kamu yakin?</p>
+      <div class="row-wrap mt-3" style="justify-content:flex-end;">
+        <button class="btn-3d btn-slate btn-sm" id="modal-cancel">Batal</button>
+        <button class="btn-3d btn-rose btn-sm" id="modal-ok">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    "use strict";
+
+    /* =====================================================================
+       DATA MATERI, 20 SLIDE, KUIS & KONFIGURASI SEKOLAH
+       ===================================================================== */
+    const SCHOOL_INFO = {
+      teacherName: "Alpi Hidayati",
+      schoolName: "SMP Negeri 4 Ponorogo",
+      subject: "Informatika",
+      grade: "IX SMP",
+    };
+
+    const PROGRESS_KEY = "algo_adventure_smpn4_v2_progress";
+    const LEADERBOARD_KEY = "algo_adventure_smpn4_v2_board";
+
+    const SLIDES_META = [
+      { id: 1, badge: "START", title: "Gerbang Petualangan", narration: "Halo, Penjelajah Digital! Aku ALGO, pemandu belajarmu dari SMP Negeri 4 Ponorogo. Isi namamu lalu tekan Mulai Petualangan untuk menyelamatkan Kota Digital!" },
+      { id: 2, badge: "SAMBUTAN", title: "Sambutan ALGO", narration: "Kota Digital sedang mengalami gangguan sistem algoritma. Bantu aku menyelesaikan lima misi seru dengan memahami algoritma dan pseudocode!" },
+      { id: 3, badge: "PETA MISI", title: "Peta Petualangan", narration: "Ini adalah Peta Petualangan kita. Ada lima misi utama dan satu Final Boss. Pilih misi mana pun untuk mulai menjelajah!" },
+      { id: 4, badge: "BRIEFING", title: "Petunjuk & Tujuan", narration: "Baca enam tujuan pembelajaran dan aturan bermain. Setiap aktivitas memberi poin dan stempel untuk Paspor Hijau Digitalmu!" },
+      { id: 5, badge: "MISI 1", title: "Apa Itu Algoritma?", narration: "Misi satu! Algoritma adalah urutan langkah logis dan sistematis untuk menyelesaikan masalah. Tanpa algoritma, komputer akan kebingungan." },
+      { id: 6, badge: "MISI 1", title: "Algoritma Sehari-hari", narration: "Mari lihat contoh algoritma di sekitar kita: membuat mi instan, memakai sepatu, dan menyalakan komputer. Klik langkah berikutnya untuk mencoba!" },
+      { id: 7, badge: "MISI 2", title: "Detektif Algoritma", narration: "Misi dua! Algoritma yang baik memiliki lima ciri penting. Klik setiap kartu untuk membuka rahasianya!" },
+      { id: 8, badge: "MISI 2", title: "Tantangan Detektif", narration: "Saatnya menjadi detektif! Temukan langkah yang salah atau tidak logis pada tiga kasus ini lalu pilih perbaikannya." },
+      { id: 9, badge: "MISI 3", title: "Mengenal Pseudocode", narration: "Misi tiga! Pseudocode adalah cara menulis algoritma menggunakan bahasa sederhana yang mirip kode program agar mudah dibaca manusia." },
+      { id: 10, badge: "MISI 3", title: "Struktur Pseudocode", narration: "Pasangkan lima blok struktur utama pseudocode: START, INPUT, PROCESS, OUTPUT, dan END dengan fungsinya yang tepat." },
+      { id: 11, badge: "MISI 4", title: "Coding Laboratory", narration: "Misi empat! Uji laboratorium kode menghitung luas persegi panjang. Ubah nilai panjang dan lebar, lalu jalankan simulasi." },
+      { id: 12, badge: "MISI 4", title: "Struktur Percabangan", narration: "Percabangan IF dan ELSE membantu komputer memilih keputusan. Geser slider nilai siswa untuk melihat apakah hasilnya lulus atau remedial." },
+      { id: 13, badge: "MISI 5", title: "Robot Challenge", narration: "Misi lima! Susun perintah MAJU, KIRI, dan KANAN agar aku sampai ke kristal energi tanpa menabrak virus merah!" },
+      { id: 14, badge: "MISI 5", title: "Algoritma Perulangan", narration: "Perulangan FOR dan WHILE membuat instruksi bisa diulang otomatis tanpa menulis kode berkali-kali. Coba kedua simulator ini!" },
+      { id: 15, badge: "PRAKTIK", title: "Praktik Mandiri", narration: "Sekarang giliranmu menulis pseudocode sederhana untuk menghitung rata-rata tiga nilai. Tekan Uji dan Periksa untuk mengecek hasilnya!" },
+      { id: 16, badge: "MINI GAME", title: "Susun Kode", narration: "Seret atau gunakan tombol panah untuk mengurutkan potongan pseudocode menjadi urutan yang benar!" },
+      { id: 17, badge: "TEBAK", title: "Tebak Output", narration: "Baca setiap potongan algoritma singkat dengan teliti, lalu tebak hasil akhir yang akan ditampilkan ke layar!" },
+      { id: 18, badge: "FINAL BOSS", title: "Ujian Master Algoritma", narration: "Saatnya melawan Final Boss Bugzilla! Jawab sepuluh soal pilihan ganda, setiap soal benar bernilai sepuluh poin dan mengurangi energi boss!" },
+      { id: 19, badge: "REWARD", title: "Penghargaan & Paspor", narration: "Hebat sekali, Penjelajah Digital! Lihat skor akhirmu, lencana pencapaian, Paspor Hijau Digital, dan Papan Skor Kelas." },
+      { id: 20, badge: "PENUTUP", title: "Refleksi & Penutup", narration: "Terima kasih sudah menyelamatkan Kota Digital bersama aku, ALGO! Jangan lupa isi refleksi belajarmu. Terus berlatih berpikir logis!" },
+    ];
+
+    const STAMP_LIST = [
+      { key: "m1", icon: "🧭", title: "Misi 1", sub: "Algoritma Dasar" },
+      { key: "m2", icon: "🔍", title: "Misi 2", sub: "Detektif Logika" },
+      { key: "m3", icon: "📝", title: "Misi 3", sub: "Pseudocode" },
+      { key: "m4", icon: "🧪", title: "Misi 4", sub: "Coding Lab" },
+      { key: "m5", icon: "🤖", title: "Misi 5", sub: "Robot Challenge" },
+      { key: "boss", icon: "🏆", title: "Final Boss", sub: "Master Kuis" },
+    ];
+
+    const DAILY_ALGOS = [
+      {
+        id: "mi",
+        label: "🍜 Mi Instan",
+        title: "Membuat Mi Instan",
+        steps: [
+          "Siapkan mi instan, panci, air secukupnya, dan mangkuk.",
+          "Rebus air di dalam panci hingga mendidih.",
+          "Masukkan mi ke dalam air mendidih selama 3 menit.",
+          "Tuangkan bumbu ke dalam mangkuk sambil menunggu mi matang.",
+          "Tiriskan mi, masukkan ke mangkuk, lalu aduk hingga rata.",
+          "Mi instan siap disajikan.",
+        ],
+      },
+      {
+        id: "sepatu",
+        label: "👟 Memakai Sepatu",
+        title: "Memakai Sepatu Sekolah",
+        steps: [
+          "Pastikan kaki bersih dan kering.",
+          "Pakai kaus kaki pada kaki kiri dan kanan.",
+          "Longgarkan tali sepatu agar kaki mudah masuk.",
+          "Masukkan kaki kiri ke sepatu kiri, kaki kanan ke sepatu kanan.",
+          "Ikat tali sepatu dengan simpul yang rapi dan kuat.",
+          "Sepatu siap dipakai berangkat ke sekolah.",
+        ],
+      },
+      {
+        id: "komputer",
+        label: "💻 Komputer",
+        title: "Menyalakan Komputer",
+        steps: [
+          "Pastikan kabel daya listrik sudah terhubung ke stopkontak.",
+          "Tekan tombol Power pada monitor.",
+          "Tekan tombol Power pada CPU / laptop.",
+          "Tunggu proses booting hingga layar desktop tampil.",
+          "Masukkan kata sandi jika akun terkunci.",
+          "Komputer siap digunakan untuk belajar.",
+        ],
+      },
+    ];
+
+    const CIRI_CARDS = [
+      { id: "input", icon: "📥", title: "Memiliki Input", desc: "Ada data atau masukan awal yang jelas untuk diproses (nol atau lebih)." },
+      { id: "output", icon: "📤", title: "Memiliki Output", desc: "Menghasilkan minimal satu keluaran atau solusi yang diharapkan." },
+      { id: "definite", icon: "🎯", title: "Instruksi Jelas", desc: "Setiap langkah tegas, spesifik, dan tidak menimbulkan makna ganda." },
+      { id: "finite", icon: "⏱️", title: "Berhingga (Finite)", desc: "Harus berhenti setelah sejumlah langkah tertentu, tidak berputar selamanya." },
+      { id: "effective", icon: "⚡", title: "Efektif & Logis", desc: "Setiap langkah sederhana, masuk akal, dan bisa benar-benar dikerjakan." },
+    ];
+
+    const DETECTIVE_CASES = [
+      {
+        id: "c1",
+        title: "Kasus 1: Memasak Nasi di Rice Cooker",
+        steps: [
+          "1. Masukkan beras ke dalam panci.",
+          "2. Tekan tombol Cook pada rice cooker.",
+          "3. Cuci beras hingga bersih dan beri air secukupnya.",
+          "4. Tunggu hingga indikator berubah ke Warm.",
+        ],
+        options: [
+          "Langkah 2 salah urutan karena tombol Cook ditekan sebelum beras dicuci & diberi air.",
+          "Langkah 1 harus diletakkan paling akhir setelah nasi matang.",
+          "Langkah 4 tidak diperlukan sama sekali.",
+        ],
+        correct: 0,
+        explain: "Beras wajib dicuci dan diberi air dulu sebelum rice cooker dinyalakan (Cook) agar nasi bisa matang dengan baik.",
+      },
+      {
+        id: "c2",
+        title: "Kasus 2: Menarik Uang di ATM",
+        steps: [
+          "1. Masukkan kartu ATM ke mesin.",
+          "2. Ambil uang yang keluar dari mesin.",
+          "3. Masukkan nomor PIN dengan benar.",
+          "4. Pilih menu tarik tunai dan nominal uang.",
+        ],
+        options: [
+          "Langkah 1 seharusnya dilakukan setelah mengambil uang.",
+          "Langkah 2 salah urutan: uang baru keluar setelah PIN benar dan nominal dipilih.",
+          "Langkah 3 bisa dilewati siapa saja.",
+        ],
+        correct: 1,
+        explain: "Urutan logisnya: Masukkan kartu → Masukkan PIN → Pilih nominal → Ambil uang → Ambil kartu.",
+      },
+      {
+        id: "c3",
+        title: "Kasus 3: Menghitung Keliling Persegi",
+        steps: [
+          "1. START",
+          "2. INPUT sisi",
+          "3. keliling ← sisi * sisi",
+          "4. OUTPUT keliling & END",
+        ],
+        options: [
+          "Perintah INPUT sisi tidak dibutuhkan.",
+          "Baris 3 keliru: rumus keliling persegi adalah 4 * sisi, bukan sisi * sisi (itu luas).",
+          "START dan END harus ditukar posisinya.",
+        ],
+        correct: 1,
+        explain: "sisi * sisi adalah rumus luas persegi. Untuk menghitung keliling persegi gunakan 4 * sisi.",
+      },
+    ];
+
+    const STRUCT_ITEMS = [
+      { key: "START", desc: "Menandai titik dimulainya suatu algoritma." },
+      { key: "INPUT", desc: "Menerima data masukan dari pengguna." },
+      { key: "PROCESS", desc: "Mengolah data dengan rumus atau logika." },
+      { key: "OUTPUT", desc: "Menampilkan hasil olahan ke layar." },
+      { key: "END", desc: "Menandai berakhirnya algoritma secara resmi." },
+    ];
+
+    const ROBOT_LEVELS = [
+      {
+        id: 1,
+        name: "Level 1: Gerbang Energi",
+        start: { x: 0, y: 3, dir: 1 }, // E
+        goal: { x: 3, y: 1 },
+        walls: ["2,3", "2,2", "4,4", "0,0"],
+        hint: "Coba: MAJU, KIRI, MAJU, MAJU, KANAN, MAJU, MAJU",
+      },
+      {
+        id: 2,
+        name: "Level 2: Labirin Bug",
+        start: { x: 0, y: 4, dir: 1 }, // E
+        goal: { x: 4, y: 0 },
+        walls: ["1,2", "2,2", "2,4", "3,1", "3,3", "1,0"],
+        hint: "Naik lewat sisi kiri: KIRI, MAJU×3, KANAN, MAJU×2, KIRI, MAJU, KANAN, MAJU×2",
+      },
+    ];
+
+    const DRAG_PUZZLES = [
+      {
+        id: "p1",
+        title: "Puzzle 1: Luas Segitiga",
+        correctOrder: [
+          "START",
+          "INPUT alas, tinggi",
+          "luas ← 0.5 * alas * tinggi",
+          "OUTPUT luas",
+          "END",
+        ],
+        initialOrder: [
+          "OUTPUT luas",
+          "END",
+          "INPUT alas, tinggi",
+          "START",
+          "luas ← 0.5 * alas * tinggi",
+        ],
+      },
+      {
+        id: "p2",
+        title: "Puzzle 2: Cek Bilangan Genap / Ganjil",
+        correctOrder: [
+          "START",
+          "INPUT angka",
+          "IF angka MOD 2 == 0 THEN",
+          "  OUTPUT \"Genap\"",
+          "ELSE",
+          "  OUTPUT \"Ganjil\"",
+          "END IF",
+          "END",
+        ],
+        initialOrder: [
+          "ELSE",
+          "START",
+          "OUTPUT \"Genap\"".replace(/^/, "  "),
+          "END",
+          "IF angka MOD 2 == 0 THEN",
+          "INPUT angka",
+          "END IF",
+          "  OUTPUT \"Ganjil\"",
+        ],
+      },
+    ];
+
+    const GUESS_QUESTIONS = [
+      {
+        id: "g1",
+        code: "START\nx ← 10\ny ← 4\nz ← x - y * 2\nOUTPUT z\nEND",
+        options: ["12", "2", "6", "14"],
+        correct: 1,
+        trace: "Perkalian dikerjakan lebih dulu: y * 2 = 8, lalu x - 8 = 10 - 8 = 2.",
+      },
+      {
+        id: "g2",
+        code: "START\nnilai ← 72\nIF nilai >= 75 THEN\n  OUTPUT \"Hebat\"\nELSE\n  OUTPUT \"Belajar Lagi\"\nEND IF\nEND",
+        options: ["Hebat", "72", "Belajar Lagi", "Error"],
+        correct: 2,
+        trace: "Karena nilai (72) lebih kecil dari 75, kondisi salah sehingga cabang ELSE dijalankan: \"Belajar Lagi\".",
+      },
+      {
+        id: "g3",
+        code: "START\ntotal ← 0\nFOR i ← 1 TO 4 DO\n  total ← total + i\nEND FOR\nOUTPUT total\nEND",
+        options: ["4", "8", "10", "12"],
+        correct: 2,
+        trace: "i=1 → total=1; i=2 → total=3; i=3 → total=6; i=4 → total=10. Hasil akhir adalah 10.",
+      },
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        q: "Apa yang dimaksud dengan algoritma dalam Informatika?",
+        opts: [
+          "Bahasa rahasia khusus untuk membuat virus komputer",
+          "Urutan langkah-langkah logis dan sistematis untuk menyelesaikan masalah",
+          "Komponen perangkat keras tempat menyimpan data",
+          "Aplikasi pengolah kata dan angka di komputer",
+        ],
+        ans: 1,
+        exp: "Algoritma adalah rangkaian langkah logis, terurut, dan sistematis guna menghasilkan solusi suatu masalah.",
+      },
+      {
+        q: "Fungsi utama menyusun algoritma sebelum menulis kode program adalah ...",
+        opts: [
+          "Membuat ukuran file menjadi sangat besar",
+          "Menghilangkan kebutuhan listrik pada komputer",
+          "Menjadi panduan logika yang jelas sehingga minim kesalahan",
+          "Mengganti fungsi monitor dan keyboard",
+        ],
+        ans: 2,
+        exp: "Algoritma bertindak seperti peta rencana agar proses penulisan kode lebih terarah dan minim bug.",
+      },
+      {
+        q: "Manakah yang BUKAN termasuk ciri-ciri algoritma yang baik?",
+        opts: [
+          "Memiliki input dan output",
+          "Instruksi jelas dan tidak bermakna ganda",
+          "Berjalan terus tanpa pernah berhenti (tak terhingga)",
+          "Efektif dan dapat dijalankan secara logis",
+        ],
+        ans: 2,
+        exp: "Algoritma yang baik wajib bersifat berhingga (finite), artinya pasti berakhir setelah beberapa langkah.",
+      },
+      {
+        q: "Ciri algoritma yang memastikan setiap langkah tidak menimbulkan penafsiran ganda disebut ...",
+        opts: ["Definite (Jelas)", "Ambigu", "Acak", "Berulang tanpa batas"],
+        ans: 0,
+        exp: "Definite (jelas/tegas) berarti perintah dipahami secara tepat dan sama oleh setiap pelaksana.",
+      },
+      {
+        q: "Pengertian pseudocode yang paling tepat adalah ...",
+        opts: [
+          "Bahasa mesin berupa angka 0 dan 1 saja",
+          "Penulisan algoritma dengan bahasa sederhana yang menyerupai kode program",
+          "Gambar alur program berbentuk simbol bangun datar",
+          "Kode program akhir yang langsung dikompilasi CPU",
+        ],
+        ans: 1,
+        exp: "Pseudocode adalah kode semu yang mudah dibaca manusia dan tidak terikat sintaks ketat satu bahasa.",
+      },
+      {
+        q: "Apa perbedaan utama antara pseudocode dan bahasa pemrograman asli?",
+        opts: [
+          "Pseudocode tidak bisa dibaca manusia",
+          "Bahasa pemrograman tidak menggunakan logika",
+          "Pseudocode fleksibel dan tidak langsung dijalankan komputer",
+          "Pseudocode wajib menggunakan komputer super mahal",
+        ],
+        ans: 2,
+        exp: "Pseudocode dibuat untuk perancangan manusia, sedangkan bahasa pemrograman memiliki sintaks ketat agar dieksekusi komputer.",
+      },
+      {
+        q: "Kata kunci pseudocode untuk menampilkan hasil perhitungan ke layar adalah ...",
+        opts: ["START", "INPUT", "OUTPUT", "END"],
+        ans: 2,
+        exp: "OUTPUT (atau PRINT/DISPLAY) dipakai untuk mengeluarkan hasil proses algoritma.",
+      },
+      {
+        q: "Perhatikan pseudocode berikut:\na ← 6\nb ← 4\nhasil ← a * b + 2\nOUTPUT hasil\nNilai yang ditampilkan adalah ...",
+        opts: ["22", "24", "26", "36"],
+        ans: 2,
+        exp: "Perkalian dikerjakan dahulu: 6 * 4 = 24, lalu 24 + 2 = 26.",
+      },
+      {
+        q: "Struktur algoritma untuk mengambil keputusan berdasarkan syarat tertentu (misal lulus/remedial) adalah ...",
+        opts: ["Percabangan (IF–ELSE–END IF)", "Sekuensial lurus", "OUTPUT saja", "Deklarasi judul"],
+        ans: 0,
+        exp: "Struktur percabangan IF–ELSE memungkinkan program memilih cabang perintah sesuai kondisi benar/salah.",
+      },
+      {
+        q: "Jika kita ingin mengulang pesan 'Selamat Belajar' tepat sebanyak 5 kali, struktur terbaik yang digunakan adalah ...",
+        opts: ["IF tanpa kondisi", "Perulangan FOR", "INPUT ganda", "Hanya END"],
+        ans: 1,
+        exp: "FOR sangat tepat ketika jumlah perulangan sudah diketahui secara pasti (misalnya 1 sampai 5).",
+      },
+    ];
+
+    /* =====================================================================
+       STATE APLIKASI
+       ===================================================================== */
+    const state = {
+      currentSlide: 1,
+      studentName: "Penjelajah Digital",
+      studentClass: "IX-A",
+      points: 0,
+      awardedKeys: new Set(),
+      visitedSlides: new Set([1]),
+      stamps: { m1: false, m2: false, m3: false, m4: false, m5: false, boss: false },
+
+      // Pengaturan audio
+      voiceEnabled: true,
+      sfxEnabled: true,
+      isSpeaking: false,
+      hasInteracted: false,
+      pendingSpeak: null,
+      autoGreetDone: false,
+
+      // Pengaturan tampilan PID & interaksi sentuh
+      pidMode: false,
+      swapSelectedIdx: null,
+      dailyDoneIds: new Set(),
+      dailyIdx: 0,
+      dailyStep: 0,
+      flippedCiri: new Set(),
+      detectiveSolved: new Set(),
+      detectiveFeedback: {},
+      selectedStructKey: null,
+      matchedStruct: new Set(),
+      labP: 8,
+      labL: 5,
+      branchScore: 80,
+      robotLevel: 0,
+      robotQueue: [],
+      robotRunning: false,
+      robotPos: { x: 0, y: 3, dir: 1 },
+      robotTrail: [],
+      robotActiveCmd: -1,
+      robotWonLevels: new Set(),
+      loopMode: "FOR",
+      loopCount: 4,
+      practiceCode: "START\nINPUT a, b, c\n\nEND",
+      practiceResult: null,
+      dragPuzzleIdx: 0,
+      dragOrders: DRAG_PUZZLES.map((p) => [...p.initialOrder]),
+      dragSolved: new Set(),
+      guessAnswers: {},
+      quizAnswers: {},
+      refRatings: { r1: 0, r2: 0, r3: 0, r4: 0 },
+      refNote: "",
+
+      leaderboard: [
+        { name: "Nadia Putri", className: "IX-A", points: 240, quizScore: 90, stamps: 6, badge: "MASTER ALGORITMA" },
+        { name: "Raka Pratama", className: "IX-B", points: 205, quizScore: 80, stamps: 5, badge: "ARSITEK KODE" },
+        { name: "Siti Rahma", className: "IX-A", points: 175, quizScore: 70, stamps: 4, badge: "PENJELAJAH LOGIKA" },
+      ],
+    };
+
+    /* =====================================================================
+       PENYIMPANAN LOKAL AMAN (localStorage dengan try/catch)
+       ===================================================================== */
+    function saveLocal() {
+      try {
+        const data = {
+          studentName: state.studentName,
+          studentClass: state.studentClass,
+          points: state.points,
+          awardedKeys: Array.from(state.awardedKeys),
+          visitedSlides: Array.from(state.visitedSlides),
+          stamps: state.stamps,
+          dailyDoneIds: Array.from(state.dailyDoneIds),
+          flippedCiri: Array.from(state.flippedCiri),
+          detectiveSolved: Array.from(state.detectiveSolved),
+          matchedStruct: Array.from(state.matchedStruct),
+          robotWonLevels: Array.from(state.robotWonLevels),
+          dragSolved: Array.from(state.dragSolved),
+          guessAnswers: state.guessAnswers,
+          quizAnswers: state.quizAnswers,
+          refRatings: state.refRatings,
+          refNote: state.refNote,
+          pidMode: state.pidMode,
+        };
+        localStorage.setItem(PROGRESS_KEY, JSON.stringify(data));
+      } catch (_) {}
+    }
+
+    function loadLocal() {
+      try {
+        const raw = localStorage.getItem(PROGRESS_KEY);
+        if (raw) {
+          const d = JSON.parse(raw);
+          if (d.studentName) state.studentName = String(d.studentName);
+          if (d.studentClass) state.studentClass = String(d.studentClass);
+          if (typeof d.points === "number") state.points = d.points;
+          if (Array.isArray(d.awardedKeys)) state.awardedKeys = new Set(d.awardedKeys);
+          if (Array.isArray(d.visitedSlides)) state.visitedSlides = new Set(d.visitedSlides);
+          if (d.stamps && typeof d.stamps === "object") state.stamps = Object.assign(state.stamps, d.stamps);
+          if (Array.isArray(d.dailyDoneIds)) state.dailyDoneIds = new Set(d.dailyDoneIds);
+          if (Array.isArray(d.flippedCiri)) state.flippedCiri = new Set(d.flippedCiri);
+          if (Array.isArray(d.detectiveSolved)) state.detectiveSolved = new Set(d.detectiveSolved);
+          if (Array.isArray(d.matchedStruct)) state.matchedStruct = new Set(d.matchedStruct);
+          if (Array.isArray(d.robotWonLevels)) state.robotWonLevels = new Set(d.robotWonLevels);
+          if (Array.isArray(d.dragSolved)) state.dragSolved = new Set(d.dragSolved);
+          if (d.guessAnswers && typeof d.guessAnswers === "object") state.guessAnswers = d.guessAnswers;
+          if (d.quizAnswers && typeof d.quizAnswers === "object") state.quizAnswers = d.quizAnswers;
+          if (d.refRatings && typeof d.refRatings === "object") state.refRatings = Object.assign(state.refRatings, d.refRatings);
+          if (typeof d.refNote === "string") state.refNote = d.refNote;
+          if (typeof d.pidMode === "boolean") state.pidMode = d.pidMode;
+        }
+        const boardRaw = localStorage.getItem(LEADERBOARD_KEY);
+        if (boardRaw) {
+          const parsed = JSON.parse(boardRaw);
+          if (Array.isArray(parsed) && parsed.length > 0) state.leaderboard = parsed;
+        }
+      } catch (_) {}
+    }
+
+    function saveLeaderboardLocal() {
+      try {
+        localStorage.setItem(LEADERBOARD_KEY, JSON.stringify(state.leaderboard));
+      } catch (_) {}
+    }
+
+    /* =====================================================================
+       EFEK SUARA (Web Audio API) & NARASI SUARA ROBOT ALGO (SpeechSynthesis)
+       ===================================================================== */
+    let audioCtx = null;
+    let speechTimer = null;
+
+    function getAudioCtx() {
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return null;
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        return audioCtx;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function playTone(freq, offset, dur, type, vol) {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type || "triangle";
+      osc.frequency.setValueAtTime(freq, ctx.currentTime + offset);
+      gain.gain.setValueAtTime(0.001, ctx.currentTime + offset);
+      gain.gain.exponentialRampToValueAtTime(vol || 0.07, ctx.currentTime + offset + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + offset + dur);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(ctx.currentTime + offset);
+      osc.stop(ctx.currentTime + offset + dur + 0.02);
+    }
+
+    function playSfx(kind) {
+      if (!state.sfxEnabled) return;
+      try {
+        if (kind === "click") playTone(523.25, 0, 0.07, "triangle", 0.05);
+        else if (kind === "step") playTone(349.23, 0, 0.06, "sine", 0.05);
+        else if (kind === "greet") {
+          playTone(587.33, 0, 0.09, "sine", 0.06);
+          playTone(880, 0.09, 0.16, "sine", 0.06);
+        } else if (kind === "correct") {
+          playTone(659.25, 0, 0.11, "triangle", 0.07);
+          playTone(783.99, 0.09, 0.13, "triangle", 0.07);
+          playTone(1046.5, 0.18, 0.2, "triangle", 0.08);
+        } else if (kind === "wrong") {
+          playTone(220, 0, 0.13, "sawtooth", 0.045);
+          playTone(174.61, 0.11, 0.17, "sawtooth", 0.045);
+        } else if (kind === "stamp") {
+          [392, 493.88, 587.33, 783.99].forEach((f, i) => playTone(f, i * 0.08, 0.18, "triangle", 0.075));
+        }
+      } catch (_) {}
+    }
+
+    function pickIndoVoice() {
+      try {
+        const voices = window.speechSynthesis.getVoices() || [];
+        return (
+          voices.find((v) => /^id[-_]/i.test(v.lang)) ||
+          voices.find((v) => /^in[-_]/i.test(v.lang)) ||
+          voices.find((v) => /bahasa indonesia|indonesian|\bgadis\b|\bardi\b|\bdamayanti\b/i.test(v.name || "")) ||
+          null
+        );
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function setWaveUI(active) {
+      state.isSpeaking = active;
+      const w = document.getElementById("voice-waves");
+      if (w) w.classList.toggle("speaking", !!active);
+    }
+
+    function stopSpeech() {
+      if (speechTimer) { clearTimeout(speechTimer); speechTimer = null; }
+      window.__algoUtter = null;
+      try {
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      } catch (_) {}
+      setWaveUI(false);
+    }
+
+    function speakText(text, force) {
+      if (!text) return;
+      const cap = document.getElementById("algo-caption");
+      if (cap) cap.textContent = text;
+      if (!state.voiceEnabled && !force) return;
+
+      if (!("speechSynthesis" in window)) {
+        if (force) {
+          playSfx("greet");
+          toast("Browser ini tidak mendukung suara teks otomatis. Gunakan Chrome atau Edge terbaru.", "warning");
+        }
+        return;
+      }
+
+      try {
+        stopSpeech();
+        speechTimer = setTimeout(() => {
+          try {
+            const utter = new SpeechSynthesisUtterance(text);
+            const idVoice = pickIndoVoice();
+            utter.lang = idVoice ? idVoice.lang : "id-ID";
+            if (idVoice) utter.voice = idVoice;
+            utter.rate = 0.98;
+            utter.pitch = 1.06;
+            utter.onstart = () => {
+              state.pendingSpeak = null;
+              setWaveUI(true);
+            };
+            utter.onend = () => {
+              window.__algoUtter = null;
+              setWaveUI(false);
+            };
+            utter.onerror = (ev) => {
+              window.__algoUtter = null;
+              setWaveUI(false);
+              if (ev && (ev.error === "not-allowed" || ev.error === "audio-busy")) {
+                state.pendingSpeak = text;
+                if (force) {
+                  playSfx("greet");
+                  toast("Klik tombol Dengarkan Salam ALGO untuk mengaktifkan suara.", "warning");
+                }
+              }
+            };
+            window.__algoUtter = utter;
+            window.speechSynthesis.speak(utter);
+          } catch (_) {
+            setWaveUI(false);
+          }
+        }, 80);
+      } catch (_) {
+        setWaveUI(false);
+      }
+    }
+
+    /* =====================================================================
+       UTILITAS UI: ESCAPE HTML, TOAST, MODAL, KONFETI, SKOR & STEMPEL
+       ===================================================================== */
+    function esc(str) {
+      return String(str == null ? "" : str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function toast(msg, kind) {
+      const box = document.getElementById("toast-box");
+      if (!box) return;
+      const el = document.createElement("div");
+      el.className = "toast " + (kind || "");
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => { if (el.parentNode) el.parentNode.removeChild(el); }, 3100);
+    }
+
+    let modalCallback = null;
+    function openConfirm(title, message, onOk) {
+      document.getElementById("modal-title").textContent = title;
+      document.getElementById("modal-message").textContent = message;
+      modalCallback = onOk;
+      document.getElementById("confirm-modal").classList.remove("hidden");
+    }
+
+    function closeConfirm() {
+      document.getElementById("confirm-modal").classList.add("hidden");
+      modalCallback = null;
+    }
+
+    function awardXP(key, amount, label) {
+      if (state.awardedKeys.has(key)) return;
+      state.awardedKeys.add(key);
+      state.points += amount;
+      updateHud();
+      saveLocal();
+      toast("+" + amount + " XP! " + label, "success");
+    }
+
+    function earnStamp(key) {
+      if (state.stamps[key]) return;
+      state.stamps[key] = true;
+      const info = STAMP_LIST.find((s) => s.key === key);
+      playSfx("stamp");
+      launchConfetti(55);
+      updateHud();
+      saveLocal();
+      toast("🛂 Stempel diperoleh: " + (info ? info.title : key) + "!", "success");
+    }
+
+    function countStamps() {
+      return STAMP_LIST.filter((s) => state.stamps[s.key]).length;
+    }
+
+    function getQuizStats() {
+      let correct = 0;
+      let answered = 0;
+      QUIZ_QUESTIONS.forEach((q, idx) => {
+        if (state.quizAnswers[idx] !== undefined) {
+          answered++;
+          if (state.quizAnswers[idx] === q.ans) correct++;
+        }
+      });
+      return { answered, correct, score: correct * 10 };
+    }
+
+    function getBadgeInfo(score, stamps) {
+      if (score >= 80 && stamps >= 5) return { name: "MASTER ALGORITMA", icon: "👑", color: "#fbbf24" };
+      if (score >= 60 || stamps >= 4) return { name: "ARSITEK KODE", icon: "💎", color: "#67e8f9" };
+      if (stamps >= 2) return { name: "PENJELAJAH LOGIKA", icon: "🧭", color: "#6ee7b7" };
+      return { name: "KADET DIGITAL", icon: "🚀", color: "#c084fc" };
+    }
+
+    function upsertMyLeaderboard() {
+      const qs = getQuizStats();
+      const sc = countStamps();
+      const b = getBadgeInfo(qs.score, sc);
+      const rec = {
+        name: state.studentName || "Penjelajah Digital",
+        className: state.studentClass || "IX-A",
+        points: state.points,
+        quizScore: qs.score,
+        stamps: sc,
+        badge: b.name,
+        me: true,
+      };
+      const idx = state.leaderboard.findIndex((x) => x.me || (x.name === rec.name && x.className === rec.className));
+      if (idx >= 0) state.leaderboard[idx] = rec;
+      else state.leaderboard.push(rec);
+      state.leaderboard.sort((a, bItem) => (bItem.quizScore - a.quizScore) || (bItem.points - a.points));
+      saveLeaderboardLocal();
+    }
+
+    function copyTextFallback(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      let ok = false;
+      try { ok = document.execCommand("copy"); } catch (_) {}
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    /* =====================================================================
+       KANVAS PARTIKEL & KONFETI (RESPONSIF)
+       ===================================================================== */
+    const fxState = { w: 0, h: 0, stars: [], confetti: [] };
+
+    function resizeFxCanvas() {
+      const c = document.getElementById("fx-canvas");
+      if (!c) return;
+      fxState.w = window.innerWidth;
+      fxState.h = window.innerHeight;
+      c.width = fxState.w;
+      c.height = fxState.h;
+      if (fxState.stars.length === 0) {
+        for (let i = 0; i < 42; i++) {
+          fxState.stars.push({
+            x: Math.random() * fxState.w,
+            y: Math.random() * fxState.h,
+            r: Math.random() * 1.8 + 0.5,
+            s: Math.random() * 0.25 + 0.08,
+            a: Math.random() * 0.6 + 0.2,
+          });
+        }
+      }
+    }
+
+    function launchConfetti(count) {
+      const colors = ["#22d3ee", "#a855f7", "#34d399", "#fbbf24", "#fb7185", "#60a5fa"];
+      for (let i = 0; i < (count || 45); i++) {
+        fxState.confetti.push({
+          x: Math.random() * fxState.w,
+          y: -10 - Math.random() * 80,
+          vx: (Math.random() - 0.5) * 4,
+          vy: 2.2 + Math.random() * 3.5,
+          size: 5 + Math.random() * 6,
+          rot: Math.random() * Math.PI * 2,
+          vr: (Math.random() - 0.5) * 0.2,
+          color: colors[i % colors.length],
+          life: 160 + Math.random() * 60,
+        });
+      }
+    }
+
+    function startFxLoop() {
+      const c = document.getElementById("fx-canvas");
+      if (!c) return;
+      const ctx = c.getContext("2d");
+      function tick() {
+        ctx.clearRect(0, 0, fxState.w, fxState.h);
+        // Bintang lembut
+        for (let i = 0; i < fxState.stars.length; i++) {
+          const st = fxState.stars[i];
+          st.y -= st.s;
+          if (st.y < -4) { st.y = fxState.h + 4; st.x = Math.random() * fxState.w; }
+          ctx.fillStyle = "rgba(165,243,252," + st.a + ")";
+          ctx.beginPath();
+          ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        // Konfeti
+        for (let i = fxState.confetti.length - 1; i >= 0; i--) {
+          const p = fxState.confetti[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vr;
+          p.life -= 1;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+          ctx.restore();
+          if (p.life <= 0 || p.y > fxState.h + 24) fxState.confetti.splice(i, 1);
+        }
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    /* =====================================================================
+       KARAKTER ROBOT 3D SVG ALGO
+       ===================================================================== */
+    function renderAlgoSvg(small) {
+      return `
+        <svg class="algo-svg ${small ? "sm" : ""}" viewBox="0 0 200 210" role="img" aria-label="Robot Pemandu ALGO">
+          <defs>
+            <linearGradient id="botBody" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#e0f2fe"/>
+              <stop offset="55%" stop-color="#38bdf8"/>
+              <stop offset="100%" stop-color="#4f46e5"/>
+            </linearGradient>
+            <linearGradient id="botHead" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#f8fafc"/>
+              <stop offset="100%" stop-color="#7dd3fc"/>
+            </linearGradient>
+            <linearGradient id="visor" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#0f172a"/>
+              <stop offset="100%" stop-color="#1e1b4b"/>
+            </linearGradient>
+          </defs>
+          <!-- Bayangan hologram -->
+          <ellipse cx="100" cy="196" rx="52" ry="9" fill="rgba(34,211,238,0.28)"/>
+          <!-- Antena -->
+          <line x1="100" y1="22" x2="100" y2="44" stroke="#67e8f9" stroke-width="5" stroke-linecap="round"/>
+          <circle class="pulse-ring" cx="100" cy="18" r="9" fill="#c084fc" stroke="#f5d0fe" stroke-width="2"/>
+          <!-- Lengan Kiri -->
+          <rect x="26" y="114" width="22" height="50" rx="11" fill="url(#botBody)" stroke="#a5f3fc" stroke-width="2"/>
+          <!-- Lengan Kanan Melambai -->
+          <g class="wave-arm">
+            <rect x="152" y="88" width="22" height="50" rx="11" fill="url(#botBody)" stroke="#a5f3fc" stroke-width="2"/>
+            <circle cx="163" cy="84" r="10" fill="#34d399" stroke="#ecfdf5" stroke-width="2"/>
+          </g>
+          <!-- Badan -->
+          <rect x="52" y="106" width="96" height="72" rx="26" fill="url(#botBody)" stroke="#e0f2fe" stroke-width="2.5"/>
+          <rect x="70" y="122" width="60" height="34" rx="10" fill="rgba(15,23,42,0.82)" stroke="#67e8f9" stroke-width="1.8"/>
+          <text x="100" y="144" text-anchor="middle" fill="#67e8f9" font-size="15" font-weight="900" font-family="Trebuchet MS, sans-serif">ALGO</text>
+          <!-- Telinga -->
+          <rect x="34" y="56" width="14" height="32" rx="7" fill="#7c3aed" stroke="#e9d5ff" stroke-width="1.5"/>
+          <rect x="152" y="56" width="14" height="32" rx="7" fill="#7c3aed" stroke="#e9d5ff" stroke-width="1.5"/>
+          <!-- Kepala -->
+          <rect x="44" y="38" width="112" height="70" rx="30" fill="url(#botHead)" stroke="#ffffff" stroke-width="2.5"/>
+          <!-- Visor Wajah -->
+          <rect x="58" y="50" width="84" height="44" rx="18" fill="url(#visor)" stroke="#38bdf8" stroke-width="2"/>
+          <!-- Mata & Senyum -->
+          <circle cx="82" cy="70" r="8.5" fill="#22d3ee"/>
+          <circle cx="84.5" cy="67.5" r="3" fill="#ffffff"/>
+          <circle cx="118" cy="70" r="8.5" fill="#22d3ee"/>
+          <circle cx="120.5" cy="67.5" r="3" fill="#ffffff"/>
+          <path d="M88 83 Q100 92 112 83" fill="none" stroke="#6ee7b7" stroke-width="3.2" stroke-linecap="round"/>
+          <!-- Kaki Melayang -->
+          <rect x="68" y="176" width="22" height="14" rx="7" fill="#312e81" stroke="#67e8f9" stroke-width="1.5"/>
+          <rect x="110" y="176" width="22" height="14" rx="7" fill="#312e81" stroke="#67e8f9" stroke-width="1.5"/>
+        </svg>
+      `;
+    }
+
+    /* =====================================================================
+       UPDATE HUD & NAVIGASI SLIDE
+       ===================================================================== */
+    function updateHud() {
+      const meta = SLIDES_META[state.currentSlide - 1] || SLIDES_META[0];
+      document.getElementById("hud-points").textContent = state.points;
+      document.getElementById("hud-stamps").textContent = countStamps();
+      document.getElementById("hud-name").textContent = state.studentName;
+      document.getElementById("hud-slide-num").textContent = state.currentSlide;
+      document.getElementById("hud-slide-badge").textContent = meta.badge;
+      document.getElementById("progress-fill").style.width = ((state.currentSlide / 20) * 100) + "%";
+      document.getElementById("btn-prev").disabled = state.currentSlide <= 1;
+      document.getElementById("btn-next").disabled = state.currentSlide >= 20;
+
+      const vb = document.getElementById("btn-voice-toggle");
+      vb.textContent = state.voiceEnabled ? "🔊 Suara On" : "🔇 Suara Off";
+      vb.classList.toggle("is-off", !state.voiceEnabled);
+
+      const sb = document.getElementById("btn-sfx-toggle");
+      sb.textContent = state.sfxEnabled ? "🎵 SFX" : "🔕 SFX";
+      sb.classList.toggle("is-off", !state.sfxEnabled);
+
+      document.body.classList.toggle("pid-mode", !!state.pidMode);
+      const pb = document.getElementById("btn-pid-toggle");
+      if (pb) {
+        pb.textContent = state.pidMode ? "🖥️ PID On" : "🖥️ Mode PID";
+        pb.classList.toggle("is-active", !!state.pidMode);
+      }
+      const fs = document.getElementById("btn-fullscreen");
+      if (fs) {
+        const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+        fs.textContent = isFs ? "🗗 Keluar" : "⛶ Full";
+        fs.classList.toggle("is-active", isFs);
+      }
+    }
+
+    function goToSlide(num, shouldSpeak) {
+      const target = Math.max(1, Math.min(20, Number(num) || 1));
+      if (state.robotRunning) state.robotRunning = false;
+      state.swapSelectedIdx = null;
+      state.currentSlide = target;
+      state.visitedSlides.add(target);
+      updateHud();
+      renderSlide();
+      saveLocal();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      const meta = SLIDES_META[target - 1];
+      if (meta) {
+        const cap = document.getElementById("algo-caption");
+        if (cap) cap.textContent = meta.narration;
+        if (shouldSpeak && state.voiceEnabled) {
+          speakText(meta.narration, false);
+        } else if (!shouldSpeak) {
+          stopSpeech();
+        }
+      }
+    }
+
+    /* =====================================================================
+       RENDER 20 SLIDE INTERAKTIF
+       ===================================================================== */
+    function renderSlide() {
+      const stage = document.getElementById("slide-stage");
+      const s = state.currentSlide;
+      try {
+        if (s === 1) renderSlide1(stage);
+        else if (s === 2) renderSlide2(stage);
+        else if (s === 3) renderSlide3(stage);
+        else if (s === 4) renderSlide4(stage);
+        else if (s === 5) renderSlide5(stage);
+        else if (s === 6) renderSlide6(stage);
+        else if (s === 7) renderSlide7(stage);
+        else if (s === 8) renderSlide8(stage);
+        else if (s === 9) renderSlide9(stage);
+        else if (s === 10) renderSlide10(stage);
+        else if (s === 11) renderSlide11(stage);
+        else if (s === 12) renderSlide12(stage);
+        else if (s === 13) renderSlide13(stage);
+        else if (s === 14) renderSlide14(stage);
+        else if (s === 15) renderSlide15(stage);
+        else if (s === 16) renderSlide16(stage);
+        else if (s === 17) renderSlide17(stage);
+        else if (s === 18) renderSlide18(stage);
+        else if (s === 19) renderSlide19(stage);
+        else renderSlide20(stage);
+      } catch (err) {
+        stage.innerHTML = `<div class="holo-card"><h2>Terjadi Kendala</h2><p class="lead mt-1">${esc(err && err.message ? err.message : err)}</p></div>`;
+      }
+    }
+
+    /* --- SLIDE 1: COVER / GERBANG PETUALANGAN --- */
+    function renderSlide1(el) {
+      el.innerHTML = `
+        <div class="holo-card">
+          <div class="hero-grid">
+            <div>
+              <span class="slide-kicker">🚀 MULTIMEDIA PEMBELAJARAN INTERAKTIF • INFORMATIKA IX SMP</span>
+              <h1 class="hero-title">ALGO<br/>ADVENTURE</h1>
+              <p class="lead mt-2" style="font-size:1.05rem; color:#bae6fd; font-weight:600;">
+                Petualangan Menaklukkan Algoritma dan Pseudocode
+              </p>
+              <p class="small mt-1">
+                Selamatkan <strong>Kota Digital</strong> dari gangguan sistem algoritma bersama robot AI <strong>ALGO</strong> melalui 5 misi seru, simulasi, mini game, dan Final Boss!
+              </p>
+
+              <div class="grid-2 mt-3" style="max-width:460px;">
+                <div>
+                  <label class="field-label" for="inp-name">Nama Penjelajah</label>
+                  <input id="inp-name" class="field-input" type="text" maxlength="32" value="${esc(state.studentName)}" placeholder="Tulis namamu" />
+                </div>
+                <div>
+                  <label class="field-label" for="inp-class">Kelas</label>
+                  <input id="inp-class" class="field-input" type="text" maxlength="12" value="${esc(state.studentClass)}" placeholder="IX-A" />
+                </div>
+              </div>
+
+              <div class="row-wrap mt-3">
+                <button class="btn-3d btn-lg" id="btn-start">▶ MULAI PETUALANGAN</button>
+                <button class="btn-3d btn-purple" id="btn-greet-voice">🔊 Dengarkan Salam ALGO</button>
+              </div>
+
+              <div class="sub-card mt-3" style="display:inline-flex; flex-wrap:wrap; gap:1rem; padding:0.7rem 1rem;">
+                <div><span class="muted">Guru Pengampu</span><div style="font-weight:700; color:#67e8f9;">${esc(SCHOOL_INFO.teacherName)}</div></div>
+                <div><span class="muted">Sekolah</span><div style="font-weight:700; color:#d8b4fe;">${esc(SCHOOL_INFO.schoolName)}</div></div>
+              </div>
+            </div>
+
+            <div class="robot-wrap">
+              ${renderAlgoSvg(false)}
+              <div class="sub-card" style="text-align:center; padding:0.65rem 1rem;">
+                <div style="font-family:var(--font-display); font-size:0.8rem; font-weight:800; color:#67e8f9;">ALGO • Robot Pemandu AI</div>
+                <div class="muted">Mode Luring Mandiri • Siap Dimainkan!</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+      const nameEl = document.getElementById("inp-name");
+      const clsEl = document.getElementById("inp-class");
+      const saveIdent = () => {
+        state.studentName = nameEl.value.trim() || "Penjelajah Digital";
+        state.studentClass = clsEl.value.trim() || "IX-A";
+        updateHud();
+        saveLocal();
+      };
+      nameEl.oninput = saveIdent;
+      clsEl.oninput = saveIdent;
+      document.getElementById("btn-greet-voice").onclick = () => {
+        state.hasInteracted = true;
+        state.voiceEnabled = true;
+        updateHud();
+        speakText(SLIDES_META[0].narration, true);
+      };
+      document.getElementById("btn-start").onclick = () => {
+        state.hasInteracted = true;
+        saveIdent();
+        playSfx("correct");
+        goToSlide(2, true);
+      };
+    }
+
+    /* --- SLIDE 2: SAMBUTAN ALGO --- */
+    function renderSlide2(el) {
+      el.innerHTML = `
+        <div class="holo-card">
+          <span class="slide-kicker">🤖 SAMBUTAN PEMANDU</span>
+          <h2 class="slide-title">Pesan Darurat dari Robot ALGO</h2>
+          <div class="hero-grid mt-2">
+            <div class="robot-wrap">
+              ${renderAlgoSvg(false)}
+              <button class="btn-3d btn-purple btn-sm" id="btn-s2-say">🔊 Putar Salam</button>
+            </div>
+            <div class="sub-card sub-card-purple">
+              <div style="font-size:1.15rem; font-weight:700; color:#f5d0fe; line-height:1.55;">
+                "Halo, <span style="color:#67e8f9;">${esc(state.studentName)}</span>! Kota Digital sedang mengalami gangguan. Bantu aku menyelesaikan lima misi dengan memahami algoritma dan pseudocode!"
+              </div>
+              <p class="small mt-2">
+                Virus logika membuat komputer di Kota Digital memberikan langkah yang kacau. Dengan menguasai algoritma yang runtut dan pseudocode yang jelas, kita bisa memperbaiki seluruh sistem!
+              </p>
+              <div class="row-wrap mt-3">
+                <button class="btn-3d" id="btn-s2-map">🗺️ Lihat Peta Misi</button>
+                <button class="btn-3d btn-mint" id="btn-s2-brief">📋 Petunjuk &amp; Tujuan</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+      document.getElementById("btn-s2-say").onclick = () => speakText(SLIDES_META[1].narration, true);
+      document.getElementById("btn-s2-map").onclick = () => { playSfx("click"); goToSlide(3, true); };
+      document.getElementById("btn-s2-brief").onclick = () => { playSfx("click"); goToSlide(4, true); };
+    }
+
+    /* --- SLIDE 3: PETA PETUALANGAN --- */
+    function renderSlide3(el) {
+      const missions = [
+        { slide: 5, stamp: "m1", icon: "🧭", title: "Misi 1: Mengenal Algoritma", desc: "Pengertian, fungsi & contoh kehidupan sehari-hari." },
+        { slide: 7, stamp: "m2", icon: "🔍", title: "Misi 2: Detektif Algoritma", desc: "5 ciri algoritma baik & cari kesalahan logika." },
+        { slide: 9, stamp: "m3", icon: "📝", title: "Misi 3: Dunia Pseudocode", desc: "Aturan penulisan & struktur START hingga END." },
+        { slide: 11, stamp: "m4", icon: "🧪", title: "Misi 4: Coding Laboratory", desc: "Simulasi luas persegi panjang & percabangan IF–ELSE." },
+        { slide: 13, stamp: "m5", icon: "🤖", title: "Misi 5: Robot Challenge", desc: "Game memandu robot, perulangan & mini game kode." },
+        { slide: 18, stamp: "boss", icon: "👑", title: "Final Boss: Ujian Master", desc: "10 soal pilihan ganda & klaim Paspor Hijau." },
+      ];
+      el.innerHTML = `
+        <div class="holo-card">
+          <div class="row-wrap" style="justify-content:space-between;">
+            <div>
+              <span class="slide-kicker">🗺️ PETA MISI</span>
+              <h2 class="slide-title">Peta Petualangan Kota Digital</h2>
+            </div>
+            <div class="pill pill-mint">Kemajuan Stempel: ${countStamps()} / 6</div>
+          </div>
+          <div class="grid-3 mt-3">
+            ${missions.map((m) => {
+              const done = !!state.stamps[m.stamp];
+              return `
+                <button class="mission-tile ${done ? "done" : ""}" data-jump="${m.slide}">
+                  <div class="row-wrap" style="justify-content:space-between; width:100%;">
+                    <span style="font-size:1.7rem;">${m.icon}</span>
+                    <span class="pill ${done ? "pill-mint" : ""}" style="font-size:0.68rem;">${done ? "✅ Selesai" : "🔓 Terbuka"}</span>
+                  </div>
+                  <div style="font-family:var(--font-display); font-weight:800; font-size:0.9rem; color:#e0f2fe;">${m.title}</div>
+                  <div class="muted">${m.desc}</div>
+                </button>
+              `;
+            }).join("")}
+          </div>
+          <div class="row-wrap mt-3">
+            <button class="btn-3d btn-purple btn-sm" data-jump="4">📋 Briefing &amp; Tujuan</button>
+            <button class="btn-3d btn-mint btn-sm" data-jump="15">✍️ Praktik Mandiri</button>
+            <button class="btn-3d btn-gold btn-sm" data-jump="16">🧩 Mini Game Susun Kode</button>
+            <button class="btn-3d btn-slate btn-sm" data-jump="17">🔮 Tebak Output</button>
+            <button class="btn-3d btn-mint btn-sm" data-jump="19">🛂 Paspor &amp; Papan Skor</button>
+          </div>
+        </div>
+      `;
+      el.querySelectorAll("[data-jump]").forEach((btn) => {
+        btn.onclick = () => { playSfx("click"); goToSlide(Number(btn.getAttribute("data-jump")), true); };
+      });
+    }
+
+    /* --- SLIDE 4: BRIEFING, PETUNJUK & TUJUAN --- */
+    function renderSlide4(el) {
+      const goals = [
+        "Menjelaskan pengertian dan fungsi algoritma.",
+        "Mengidentifikasi karakteristik algoritma yang baik.",
+        "Memahami pengertian dan aturan penulisan pseudocode.",
+        "Menyusun algoritma sederhana secara sistematis.",
+        "Mengubah permasalahan sehari-hari menjadi pseudocode.",
+        "Menguji dan memperbaiki urutan instruksi algoritma.",
+      ];
+      el.innerHTML = `
+        <div class="holo-card">
+          <span class="slide-kicker">📋 BRIEFING • RUANG MISI</span>
+          <h2 class="slide-title">Petunjuk Bermain &amp; Tujuan Pembelajaran</h2>
+          <div class="grid-2 mt-2">
+            <div class="sub-card">
+              <h3 style="font-family:var(--font-display); font-size:0.95rem; color:#67e8f9; margin-bottom:0.5rem;">🎯 6 Tujuan Pembelajaran</h3>
+              <ol style="display:flex; flex-direction:column; gap:0.4rem; font-size:0.88rem; color:#e2e8f0;">
+                ${goals.map((g) => `<li>${g}</li>`).join("")}
+              </ol>
+            </div>
+            <div class="sub-card sub-card-mint">
+              <h3 style="font-family:var(--font-display); font-size:0.95rem; color:#6ee7b7; margin-bottom:0.5rem;">🎮 Aturan &amp; Penghargaan</h3>
+              <ul style="display:flex; flex-direction:column; gap:0.45rem; font-size:0.88rem; color:#e2e8f0;">
+                <li>Gunakan tombol <strong>Berikutnya / Sebelumnya</strong> atau <strong>Peta</strong> di atas.</li>
+                <li>Selesaikan aktivitas tiap misi untuk meraih <strong>XP</strong> dan <strong>Stempel Paspor Hijau</strong>.</li>
+                <li>Di <strong>Final Boss</strong>, tiap soal benar bernilai <strong>10 poin</strong> (total 100).</li>
+                <li>Gunakan tombol <strong>Suara On/Off</strong> dan <strong>Ulangi</strong> untuk mendengarkan ALGO.</li>
+                <li>Semua progres tersimpan otomatis di peramban secara <strong>luring</strong>!</li>
+              </ul>
+            </div>
+          </div>
+          <div class="row-wrap mt-3">
+            <button class="btn-3d btn-lg" id="btn-go-m1">🚀 Masuk Misi 1: Algoritma</button>
+          </div>
+        </div>
+      `;
+      document.getElementById("btn-go-m1").onclick = () => { playSfx("click"); goToSlide(5, true); };
+    }
+
+    /* --- SLIDE 5: MISI 1 - APA ITU ALGORITMA? --- */
+    function renderSlide5(el) {
+      el.innerHTML = `
+        <div class="holo-card">
+          <span class="slide-kicker">🧭 MISI 1 • MENGENAL ALGORITMA</span>
+          <h2 class="slide-title">Apa Itu Algoritma?</h2>
+          <div class="grid-2 mt-2">
+            <div class="sub-card">
+              <h3 style="color:#67e8f9; font-family:var(--font-display); font-size:0.95rem;">📖 Pengertian Singkat</h3>
+              <p class="lead mt-1">
+                <strong>Algoritma</strong> adalah urutan langkah-langkah yang <strong>logis</strong>, <strong>terurut</strong>, dan <strong>sistematis</strong> untuk menyelesaikan suatu masalah atau mencapai tujuan tertentu.
+              </p>
+              <div class="sub-card sub-card-purple mt-2">
+                <strong>Analogi Mudah:</strong> Seperti <em>resep masakan</em>. Bahan = Input, langkah memasak = Proses, masakan matang = Output!
+              </div>
+            </div>
+            <div class="sub-card sub-card-mint">
+              <h3 style="color:#6ee7b7; font-family:var(--font-display); font-size:0.95rem;">⚙️ Fungsi Algoritma</h3>
+              <ul class="mt-1" style="display:flex; flex-direction:column; gap:0.45rem; font-size:0.9rem;">
+                <li>Memecahkan masalah rumit menjadi langkah kecil yang mudah dikerjakan.</li>
+                <li>Menjadi panduan terarah sebelum menulis kode program di komputer.</li>
+                <li>Memperkecil risiko kesalahan urutan (<em>bug</em>).</li>
+                <li>Memudahkan orang lain memahami cara kerja solusi kita.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="sub-card sub-card-gold mt-3">
+            <strong>💡 Tahukah Kamu?</strong> Kata <em>algoritma</em> berasal dari nama ilmuwan Muslim terkenal abad ke-9, <strong>Al-Khawarizmi</strong>!
+          </div>
+          <div class="row-wrap mt-3">
+            <button class="btn-3d" id="btn-s5-next">🍜 Lihat Contoh Sehari-hari ➡</button>
+          </div>
+        </div>
+      `;
+      document.getElementById("btn-s5-next").onclick = () => {
+        awardXP("m1_read", 15, "Mempelajari dasar algoritma");
+        goToSlide(6, true);
+      };
+    }
+
+    /* --- SLIDE 6: ALGORITMA DALAM KEHIDUPAN --- */
+    function renderSlide6(el) {
+      const item = DAILY_ALGOS[state.dailyIdx];
+      const shown = item.steps.slice(0, state.dailyStep + 1);
+      const isEnd = state.dailyStep >= item.steps.length - 1;
+      el.innerHTML = `
+        <div class="holo-card">
+          <span class="slide-kicker">🧭 MISI 1 • PRAKTIK CONTOH</span>
+          <h2 class="slide-title">Algoritma dalam Kehidupan Sehari-hari</h2>
+          <p class="small">Pilih salah satu kegiatan lalu tekan <strong>Langkah Berikutnya</strong> sampai selesai untuk meraih Stempel Misi 1!</p>
+          <div class="row-wrap mt-2">
+            ${DAILY_ALGOS.map((a, i) => `
+              <button class="btn-3d btn-sm ${i === state.dailyIdx ? "btn-mint" : "btn-slate"}" data-daily="${i}">
+                ${a.label} ${state.dailyDoneIds.has(a.id) ? "✅" : ""}
+              </button>
+            `).join("")}
+          </div>
+          <div class="sub-card mt-3">
+            <h3 style="font-family:var(--font-display); font-size:1rem; color:#67e8f9;">${item.title} (${state.dailyStep + 1}/${item.steps.length})</h3>
+            <div style="display:flex; flex-direction:column; gap:0.45rem; margin-top:0.75rem;">
+              ${shown.map((st, idx) => `
+                <div class="sub-card ${idx === state.dailyStep ? "sub-card-mint" : ""}" style="padding:0.58rem 0.85rem;">
+                  <strong>Langkah ${idx + 1}:</strong> ${st}
+                </div>
+              `).join("")}
+            </div>
+            <div class="row-wrap mt-3">
+              <button class="btn-3d btn-sm" id="btn-step-next" ${isEnd ? "disabled" : ""}>▶ Langkah Berikutnya</button>
+              <button class="btn-3d btn-slate btn-sm" id="btn-step-reset">↻ Ulangi Urutan</button>
+              ${isEnd ? `<span class="pill pill-mint">🎉 Selesai! Kamu memahami alur ini.</span>` : ""}
+            </div>
+          </div>
+        </div>
+      `;
+      el.querySelectorAll("[data-daily]").forEach((btn) => {
+        btn.onclick = () => {
+          playSfx("click");
+          state.dailyIdx = Number(btn.getAttribute("data-daily"));
+          state.dailyStep = 0;
+          renderSlide();
+        };
+      });
+      document.getElementById("btn-step-next").onclick = () => {
+        playSfx("step");
+        if (state.dailyStep < item.steps.length - 1) {
+          state.dailyStep++;
+          if (state.dailyStep === item.steps.length - 1) {
+            state.dailyDoneIds.add(item.id);
+            awardXP("daily_" + item.id, 10, "Menyelesaikan contoh " + item.title);
+            earnStamp("m1");
+          }
+          renderSlide();
+        }
+      };
+      document.getElementById("btn-step-reset").onclick = () => {
+        playSfx("click");
+        state.dailyStep = 0;
+        renderSlide();
+      };
+    }
+
+    /* --- SLIDE 7: MISI 2 - DETEKTIF ALGORITMA --- */
+    function renderSlide7(el) {
+      el.innerHTML = `
+        <div class="holo-card">
+          <span class="slide-kicker">🔍 MISI 2 • DETEKTIF ALGORITMA</span>
+          <h2 class="slide-title">5 Ciri Algoritma yang Baik</h2>
+          <p class="small">Klik semua <strong>5 kartu</strong> di bawah ini untuk membuka ciri algoritma (${state.flippedCiri.size}/5 terbuka).</p>
+          <div class="grid-5 mt-3">
+            ${CIRI_CARDS.map((c) => {
+              const rev = state.flippedCiri.has(c.id);
+              return `
+                <button class="flip-card ${rev ? "revealed" : ""}" data-ciri="${c.id}">
+                  <span style="font-size:1.9rem;">${c.icon}</span>
+                  <strong style="font-family:var(--font-display); font-size:0.78rem; color:${rev ? "#ecfdf5" : "#67e8f9"};">${c.title}</strong>
+                  <span class="muted" style="font-size:0.75rem; color:${rev ? "#d1fae5" : "#94a3b8"};">${rev ? c.desc : "Klik untuk membuka"}</span>
+                </button>
+              `;
+            }).join("")}
+          </div>
+          <div class="row-wrap mt-3">
+            <button class="btn-3d" id="btn-s7-next">🕵️ Lanjut ke Tantangan Detektif ➡</button>
+          </div>
+        </div>
+      `;
+      el.querySelectorAll("[data-ciri]").forEach((btn) => {
+        btn.onclick = () => {
+          const id = btn.getAttribute("data-ciri");
+          state.flippedCiri.add(id);
+          playSfx("step");
+          if (state.flippedCiri.size === 5) {
+            awardXP("ciri_all", 20, "Membuka 5 ciri algoritma");
+          }
+          saveLocal();
+          renderSlide();
+        };
+      });
+      document.getElementById("btn-s7-next").onclick = () => goToSlide(8, true);
+    }
+
+    /* --- SLIDE 8: TANTANGAN DETEKTIF --- */
+    function renderSlide8(el) {
+      el.innerHTML = `
+        <div class="holo-card">
+          <div class="row-wrap" style="justify-content:space-between;">
+            <div>
+              <span class="slide-kicker">🕵️ MISI 2 • TANTANGAN</span>
+              <h2 class="slide-title">Cari Kesalahan Urutan Algoritma!</h2>
+            </div>
+            <span class="pill pill-mint">Terselesaikan: ${state.detectiveSolved.size}/3</span>
+          </div>
+          <div class="grid-3 mt-2">
+            ${DETECTIVE_CASES.map((c) => {
+              const solved = state.detectiveSolved.has(c.id);
+              const fb = state.detectiveFeedback[c.id];
+              return `
+                <div class="sub-card ${solved ? "sub-card-mint" : ""}">
+                  <h3 style="font-family:var(--font-display); font-size:0.86rem; color:#67e8f9;">${c.title}</h3>
+                  <div class="code-box mt-1" style="font-size:0.78rem; padding:0.65rem;">${c.steps.join("\n")}</div>
+                  <div style="display:flex; flex-direction:column; gap:0.4rem; margin-top:0.65rem;">
+                    ${c.options.map((op, oi) => `
+                      <button class="quiz-opt" style="font-size:0.78rem; padding:0.55rem;" data-case="${c.id}" data-opt="${oi}" ${solved ? "disabled" : ""}>
+                        <span class="opt-key">${["A","B","C"][oi]}</span>
+                        <span>${op}</span>
+                      </button>
+                    `).join("")}
+                  </div>
+                  ${fb ? `<div class="muted mt-1" style="color:${fb.ok ? "#6ee7b7" : "#fda4af"}; font-weight:600;">${fb.msg}</div>` : ""}
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `;
+      el.querySelectorAll("[data-case]").forEach((btn) => {
+        btn.onclick = () => {
+          const cid = btn.getAttribute("data-case");
+          const oi = Number(btn.getAttribute("data-opt"));
+          const c = DETECTIVE_CASES.find((x) => x.id === cid);
+          if (!c) return;
+          if (oi === c.correct) {
+            state.detectiveSolved.add(cid);
+            state.detectiveFeedback[cid] = { ok: true, msg: "✅ Tepat! " + c.explain };
+            playSfx("correct");
+            awardXP("det_" + cid, 15, "Memecahkan " + c.title);
+            if (state.detectiveSolved.size === 3) earnStamp("m2");
+          } else {
+            state.detectiveFeedback[cid] = { ok: false, msg: "❌ Belum tepat, coba perhatikan urutan logikanya lagi." };
+            playSfx("wrong");
+          }
+          renderSlide();
+        };
+      });
+    }
+
+    /* --- SLIDE 9: MISI 3 - MENGENAL PSEUDOCODE --- */
+    function renderSlide9(el) {
+      el.innerHTML = `
+        <div class="holo-card">
+          <span class="slide-kicker">📝 MISI 3 • DUNIA PSEUDOCODE</span>
+          <h2 class="slide-title">Apa Itu Pseudocode?</h2>
+          <p class="lead">
+            <strong>Pseudocode</strong> (kode semu) adalah cara menuliskan algoritma memakai bahasa sederhana yang menyerupai kode pemrograman sehingga mudah dipahami oleh manusia sebelum diterjemahkan ke Python, C++, atau JavaScript.
+          </p>
+          <div class="grid-2 mt-3">
+            <div class="sub-card">
+              <h3 style="font-family:var(--font-display); font-size:0.9rem; color:#67e8f9;">✨ Manfaat Pseudocode</h3>
+              <ul class="mt-1" style="display:flex; flex-direction:column; gap:0.4rem; font-size:0.88rem;">
+                <li>Lebih ringkas dan cepat ditulis dibanding kalimat panjang.</li>
+                <li>Bebas dari aturan titik-koma yang ketat seperti bahasa pemrograman asli.</li>
+                <li>Memudahkan diskusi tim dan perancangan logika program.</li>
+              </ul>
+            </div>
+            <div class="sub-card sub-card-purple">
+              <h3 style="font-family:var(--font-display); font-size:0.9rem; color:#d8b4fe;">👀 Contoh Pseudocode</h3>
+              <div class="code-box mt-1"><span class="kw">START</span>
+  <span class="fn">INPUT</span> nama
+  <span class="fn">OUTPUT</span> <span class="str">"Halo, "</span> + nama
+<span class="kw">END</span></div>
+            </div>
+          </div>
+          <div class="table-wrap mt-3">
+            <table class="data-table">
+              <thead><tr><th>Aspek</th><th>Pseudocode</th><th>Bahasa Pemrograman</th></tr></thead>
+              <tbody>
+                <tr><td>Tujuan</td><td>Merancang logika untuk manusia</td><td>Menjalankan perintah di komputer</td></tr>
+                <tr><td>Aturan Sintaks</td><td>Fleksibel dan sederhana</td><td>Sangat ketat (salah 1 tanda → error)</td></tr>
+                <tr><td>Eksekusi</td><td>Tidak langsung dijalankan CPU</td><td>Langsung dijalankan/dikompilasi</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="row-wrap mt-3">
+            <button class="btn-3d" id="btn-s9-next">🧩 Pelajari Struktur Pseudocode ➡</button>
+          </div>
+        </div>
+      `;
+      document.getElementById("btn-s9-next").onclick = () => {
+        awardXP("m3_read", 15, "Memahami konsep pseudocode");
+        goToSlide(10, true);
+      };
+    }
+
+    /* --- SLIDE 10: STRUKTUR PSEUDOCODE --- */
+    function renderSlide10(el) {
+      el.innerHTML = `
+        <div class="holo-card">
+          <div class="row-wrap" style="justify-content:space-between;">
+            <div>
+              <span class="slide-kicker">📝 MISI 3 • LATIHAN PASANG</span>
+              <h2 class="slide-title">5 Struktur Utama Pseudocode</h2>
+              <p class="small">Klik <strong>kata kunci</strong> di kiri, lalu klik <strong>fungsi yang cocok</strong> di kanan (${state.matchedStruct.size}/5 cocok).</p>
+            </div>
+            <span class="pill pill-mint">${state.matchedStruct.size === 5 ? "✅ Stempel Misi 3!" : "Belum lengkap"}</span>
+          </div>
+          <div class="grid-2 mt-3">
+            <div style="display:flex; flex-direction:column; gap:0.55rem;">
+              ${STRUCT_ITEMS.map((it) => {
+                const done = state.matchedStruct.has(it.key);
+                const sel = state.selectedStructKey === it.key;
+                return `
+                  <button class="btn-3d ${done ? "btn-mint" : sel ? "btn-gold" : "btn-purple"}" style="justify-content:flex-start;" data-skey="${it.key}" ${done ? "disabled" : ""}>
+                    ${done ? "✅" : "🔹"} ${it.key}
+                  </button>
+                `;
+              }).join("")}
+            </div>
+            <div style="display:flex; flex-direction:column; gap:0.55rem;">
+              ${[STRUCT_ITEMS[3], STRUCT_ITEMS[0], STRUCT_ITEMS[4], STRUCT_ITEMS[1], STRUCT_ITEMS[2]].map((it) => {
+                const done = state.matchedStruct.has(it.key);
+                return `
+                  <button class="quiz-opt ${done ? "is-right" : ""}" data-sdesc="${it.key}" ${done ? "disabled" : ""}>
+                    <span>${done ? "✅ " : ""}${it.desc}</span>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        </div>
+      `;
+      el.querySelectorAll("[data-skey]").forEach((btn) => {
+        btn.onclick = () => {
+          playSfx("click");
+          state.selectedStructKey = btn.getAttribute("data-skey");
+          renderSlide();
+        };
+      });
+      el.querySelectorAll("[data-sdesc]").forEach((btn) => {
+        btn.onclick = () => {
+          if (!state.selectedStructKey) {
+            toast("Pilih dulu salah satu kata kunci di kolom kiri!", "warning");
+            return;
+          }
+          const target = btn.getAttribute("data-sdesc");
+          if (state.selectedStructKey === target) {
+            state.matchedStruct.add(target);
+            state.selectedStructKey = null;
+            playSfx("correct");
+            awardXP("struct_" + target, 6, "Mencocokkan " + target);
+            if (state.matchedStruct.size === 5) earnStamp("m3");
+          } else {
+            playSfx("wrong");
+            toast("Kurang pas! Coba baca ulang arti " + state.selectedStructKey + ".", "error");
+          }
+          renderSlide();
+        };
+      });
+    }
+
+    /* --- SLIDE 11: MISI 4 - CODING LABORATORY --- */
+    function renderSlide11(el) {
+      const p = Number(state.labP) || 0;
+      const l = Number(state.labL) || 0;
+      const luas = p * l;
+      const boxW = Math.max(70, Math.min(260, p * 18));
+      const boxH = Math.max(55, Math.min(180, l * 16));
+      el.innerHTML = `
+        <div class="holo-card">
+          <span class="slide-kicker">🧪 MISI 4 • CODING LABORATORY</span>
+          <h2 class="slide-title">Simulator Luas Persegi Panjang</h2>
+          <p class="small">Ubah nilai panjang dan lebar, lalu klik <strong>Jalankan Simulasi</strong> untuk menguji pseudocode dan memperoleh Stempel Misi 4!</p>
+          <div class="grid-2 mt-3">
+            <div class="sub-card">
+              <div class="grid-2" style="margin-top:0;">
+                <div>
+                  <label class="field-label" for="lab-p">Panjang (cm)</label>
+                  <input id="lab-p" class="field-input" type="number" min="1" max="20" value="${p}" />
+                </div>
+                <div>
+                  <label class="field-label" for="lab-l">Lebar (cm)</label>
+                  <input id="lab-l" class="field-input" type="number" min="1" max="15" value="${l}" />
+                </div>
+              </div>
+              <div class="code-box mt-2" id="lab-code"><span class="kw">START</span>
+  <span class="fn">INPUT</span> panjang = <span class="num">${p}</span>, lebar = <span class="num">${l}</span>
+  luas ← panjang * lebar
+  <span class="fn">OUTPUT</span> <span class="str">"Luas = "</span> + <span class="num">${luas}</span> + <span class="str">" cm²"</span>
+<span class="kw">END</span></div>
+              <button class="btn-3d btn-mint mt-2" id="btn-run-lab">▶ Jalankan Simulasi</button>
+            </div>
+            <div class="sub-card sub-card-purple" style="display:flex; flex-direction:column; align-items:center; justify-content:center;">
+              <div class="muted">Visualisasi Hasil:</div>
+              <div class="rect-preview" id="lab-rect" style="width:${boxW}px; height:${boxH}px;">
+                ${p} × ${l} = ${luas} cm²
+              </div>
+              <div class="pill pill-gold mt-1" id="lab-pill">OUTPUT: Luas = ${luas} cm²</div>
+            </div>
+          </div>
+          <div class="row-wrap mt-3">
+            <button class="btn-3d btn-sm" id="btn-s11-next">🔀 Lanjut ke Percabangan IF–ELSE ➡</button>
+          </div>
+        </div>
+      `;
+      const updateLabUI = () => {
+        const curP = Number(state.labP) || 1;
+        const curL = Number(state.labL) || 1;
+        const curLuas = curP * curL;
+        const rect = document.getElementById("lab-rect");
+        const pill = document.getElementById("lab-pill");
+        const code = document.getElementById("lab-code");
+        if (rect) {
+          rect.style.width = Math.max(70, Math.min(260, curP * 18)) + "px";
+          rect.style.height = Math.max(55, Math.min(180, curL * 16)) + "px";
+          rect.textContent = curP + " × " + curL + " = " + curLuas + " cm²";
+        }
+        if (pill) pill.textContent = "OUTPUT: Luas = " + curLuas + " cm²";
+        if (code) {
+          code.innerHTML = `<span class="kw">START</span>\n  <span class="fn">INPUT</span> panjang = <span class="num">${curP}</span>, lebar = <span class="num">${curL}</span>\n  luas ← panjang * lebar\n  <span class="fn">OUTPUT</span> <span class="str">"Luas = "</span> + <span class="num">${curLuas}</span> + <span class="str">" cm²"</span>\n<span class="kw">END</span>`;
+        }
+      };
+      document.getElementById("lab-p").oninput = (e) => {
+        const val = parseInt(e.target.value, 10);
+        if (!Number.isNaN(val)) { state.labP = Math.max(1, Math.min(20, val)); updateLabUI(); }
+      };
+      document.getElementById("lab-l").oninput = (e) => {
+        const val = parseInt(e.target.value, 10);
+        if (!Number.isNaN(val)) { state.labL = Math.max(1, Math.min(15, val)); updateLabUI(); }
+      };
+      document.getElementById("btn-run-lab").onclick = () => {
+        playSfx("correct");
+        awardXP("lab_rect", 20, "Berhasil mensimulasikan pseudocode luas");
+        earnStamp("m4");
+        updateLabUI();
+      };
+      document.getElementById("btn-s11-next").onclick = () => goToSlide(12, true);
+    }
+
+    /* --- SLIDE 12: STRUKTUR PERCABANGAN --- */
+    function renderSlide12(el) {
+      const n = state.branchScore;
+      const lulus = n >= 75;
+      el.innerHTML = `
+        <div class="holo-card">
+          <span class="slide-kicker">🔀 MISI 4 • PERCABANGAN</span>
+          <h2 class="slide-title">Struktur Percabangan (IF – ELSE – END IF)</h2>
+          <p class="small">Geser slider nilai siswa di bawah untuk melihat bagaimana komputer memilih jalur <strong>IF</strong> (Lulus) atau <strong>ELSE</strong> (Remedial) dengan batas KKM 75.</p>
+          <div class="grid-2 mt-3">
+            <div class="sub-card">
+              <label class="field-label" for="score-slider">Nilai Ujian Informatika: <strong id="branch-val" style="color:#fde68a; font-size:1.1rem;">${n}</strong></label>
+              <input id="score-slider" type="range" min="0" max="100" value="${n}" style="width:100%; accent-color:#22d3ee; margin-top:0.5rem;" />
+              <div id="branch-card" class="sub-card ${lulus ? "sub-card-mint" : "sub-card-gold"} mt-3" style="text-align:center;">
+                <div id="branch-icon" style="font-size:2rem;">${lulus ? "🎉" : "📚"}</div>
+                <div id="branch-out" style="font-family:var(--font-display); font-size:1.15rem; font-weight:900; color:${lulus ? "#6ee7b7" : "#fde68a"};">
+                  OUTPUT: ${lulus ? "LULUS!" : "REMEDIAL"}
+                </div>
+                <div id="branch-desc" class="muted">${n} ${lulus ? "≥" : "<"} 75 sehingga cabang ${lulus ? "IF" : "ELSE"} yang dijalankan.</div>
+              </div>
+            </div>
+            <div class="code-box" style="display:flex; flex-direction:column; justify-content:center; gap:0.2rem;">
+              <div><span class="kw">START</span></div>
+              <div>&nbsp;&nbsp;<span class="fn">INPUT</span> nilai = <span class="num" id="branch-input">${n}</span></div>
+              <div id="branch-if" style="padding:2px 6px; border-radius:6px; ${lulus ? "background:rgba(16,185,129,0.28); border:1px solid #34d399;" : ""}">
+                &nbsp;&nbsp;<span class="kw">IF</span> nilai &gt;= 75 <span class="kw">THEN</span><br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">OUTPUT</span> <span class="str">"LULUS"</span>
+              </div>
+              <div id="branch-else" style="padding:2px 6px; border-radius:6px; ${!lulus ? "background:rgba(245,158,11,0.26); border:1px solid #fbbf24;" : ""}">
+                &nbsp;&nbsp;<span class="kw">ELSE</span><br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">OUTPUT</span> <span class="str">"REMEDIAL"</span>
+              </div>
+              <div>&nbsp;&nbsp;<span class="kw">END IF</span></div>
+              <div><span class="kw">END</span></div>
+            </div>
+          </div>
+          <div class="row-wrap mt-3">
+            <button class="btn-3d btn-sm" id="btn-s12-next">🤖 Main Robot Challenge ➡</button>
+          </div>
+        </div>
+      `;
+      document.getElementById("score-slider").oninput = (e) => {
+        const cur = Number(e.target.value);
+        const ok = cur >= 75;
+        state.branchScore = cur;
+        // Perbarui elemen di tempat agar sentuhan jari/stylus di HP & PID tidak terputus
+        document.getElementById("branch-val").textContent = cur;
+        document.getElementById("branch-input").textContent = cur;
+        const card = document.getElementById("branch-card");
+        card.className = "sub-card " + (ok ? "sub-card-mint" : "sub-card-gold") + " mt-3";
+        document.getElementById("branch-icon").textContent = ok ? "🎉" : "📚";
+        const out = document.getElementById("branch-out");
+        out.textContent = "OUTPUT: " + (ok ? "LULUS!" : "REMEDIAL");
+        out.style.color = ok ? "#6ee7b7" : "#fde68a";
+        document.getElementById("branch-desc").textContent = cur + " " + (ok ? "≥" : "<") + " 75 sehingga cabang " + (ok ? "IF" : "ELSE") + " yang dijalankan.";
+        const ifEl = document.getElementById("branch-if");
+        const elEl = document.getElementById("branch-else");
+        ifEl.style.background = ok ? "rgba(16,185,129,0.28)" : "";
+        ifEl.style.border = ok ? "1px solid #34d399" : "";
+        elEl.style.background = !ok ? "rgba(245,158,11,0.26)" : "";
+        elEl.style.border = !ok ? "1px solid #fbbf24" : "";
+        awardXP("branch_try", 10, "Mencoba simulator IF-ELSE");
+      };
+      document.getElementById("btn-s12-next").onclick = () => goToSlide(13, true);
+    }
+
+    /* --- SLIDE 13: MISI 5 - ROBOT CHALLENGE --- */
+    function resetRobotPos() {
+      const lv = ROBOT_LEVELS[state.robotLevel];
+      state.robotPos = { x: lv.start.x, y: lv.start.y, dir: lv.start.dir };
+      state.robotTrail = [lv.start.x + "," + lv.start.y];
+      state.robotActiveCmd = -1;
+      state.robotRunning = false;
+    }
+
+    function renderSlide13(el) {
+      const lv = ROBOT_LEVELS[state.robotLevel];
+      const arrows = ["⬆️", "➡️", "⬇️", "⬅️"];
+      let cellsHtml = "";
+      for (let y = 0; y < 5; y++) {
+        for (let x = 0; x < 5; x++) {
+          const key = x + "," + y;
+          const isWall = lv.walls.includes(key);
+          const isGoal = lv.goal.x === x && lv.goal.y === y;
+          const isBot = state.robotPos.x === x && state.robotPos.y === y;
+          const isTrail = state.robotTrail.includes(key);
+          let inner = "";
+          if (isBot) inner = `<span class="bot-arrow">${arrows[state.robotPos.dir]}</span>`;
+          else if (isGoal) inner = "💎";
+          else if (isWall) inner = "🦠";
+          cellsHtml += `<div class="grid-cell ${isWall ? "wall" : ""} ${isGoal ? "goal" : ""} ${isTrail && !isBot ? "trail" : ""} ${isBot ? "bot-here" : ""}">${inner}</div>`;
+        }
+      }
+      el.innerHTML = `
+        <div class="holo-card">
+          <div class="row-wrap" style="justify-content:space-between;">
+            <div>
+              <span class="slide-kicker">🤖 MISI 5 • ROBOT CHALLENGE</span>
+              <h2 class="slide-title">Pandu ALGO ke Kristal Energi!</h2>
+            </div>
+            <div class="row-wrap">
+              ${ROBOT_LEVELS.map((l, i) => `
+                <button class="btn-3d btn-sm ${i === state.robotLevel ? "btn-mint" : "btn-slate"}" data-rlv="${i}" ${state.robotRunning ? "disabled" : ""}>
+                  Lv ${l.id} ${state.robotWonLevels.has(l.id) ? "✅" : ""}
+                </button>
+              `).join("")}
+            </div>
+          </div>
+          <div class="grid-2 mt-3" style="align-items:start;">
+            <div>
+              <div class="robot-grid">${cellsHtml}</div>
+              <div class="muted mt-1" style="text-align:center;">${lv.name} • Hindari 🦠, capai 💎!</div>
+            </div>
+            <div class="sub-card">
+              <div class="row-wrap">
+                <button class="btn-3d btn-sm" data-rcmd="MAJU" ${state.robotRunning ? "disabled" : ""}>⬆ MAJU</button>
+                <button class="btn-3d btn-purple btn-sm" data-rcmd="KIRI" ${state.robotRunning ? "disabled" : ""}>↺ KIRI</button>
+                <button class="btn-3d btn-purple btn-sm" data-rcmd="KANAN" ${state.robotRunning ? "disabled" : ""}>↻ KANAN</button>
+              </div>
+              <div class="sub-card mt-2" style="min-height:82px; padding:0.65rem;">
+                <div class="muted" style="margin-bottom:0.35rem;">Antrean Instruksi (${state.robotQueue.length}/16):</div>
+                <div class="row-wrap" style="gap:0.35rem;">
+                  ${state.robotQueue.length === 0
+                    ? `<span class="muted">Klik tombol MAJU / KIRI / KANAN untuk menyusun perintah.</span>`
+                    : state.robotQueue.map((c, idx) => `<span class="cmd-chip ${state.robotActiveCmd === idx ? "active" : ""}">${idx + 1}. ${c}</span>`).join("")
+                  }
+                </div>
+              </div>
+              <div class="row-wrap mt-2">
+                <button class="btn-3d btn-mint btn-sm" id="btn-bot-run" ${state.robotRunning || state.robotQueue.length === 0 ? "disabled" : ""}>▶ JALANKAN</button>
+                <button class="btn-3d btn-slate btn-sm" id="btn-bot-del" ${state.robotRunning || state.robotQueue.length === 0 ? "disabled" : ""}>⌫ Hapus 1</button>
+                <button class="btn-3d btn-rose btn-sm" id="btn-bot-clear" ${state.robotRunning ? "disabled" : ""}>↻ Ulang</button>
+                <button class="btn-3d btn-gold btn-sm" id="btn-bot-hint">💡 Petunjuk</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+      el.querySelectorAll("[data-rlv]").forEach((btn) => {
+        btn.onclick = () => {
+          state.robotLevel = Number(btn.getAttribute("data-rlv"));
+          state.robotQueue = [];
+          resetRobotPos();
+          renderSlide();
+        };
+      });
+      el.querySelectorAll("[data-rcmd]").forEach((btn) => {
+        btn.onclick = () => {
+          if (state.robotQueue.length >= 16) { toast("Maksimal 16 instruksi!", "warning"); return; }
+          playSfx("step");
+          state.robotQueue.push(btn.getAttribute("data-rcmd"));
+          renderSlide();
+        };
+      });
+      document.getElementById("btn-bot-del").onclick = () => { state.robotQueue.pop(); renderSlide(); };
+      document.getElementById("btn-bot-clear").onclick = () => { state.robotQueue = []; resetRobotPos(); renderSlide(); };
+      document.getElementById("btn-bot-hint").onclick = () => toast(lv.hint, "warning");
+      document.getElementById("btn-bot-run").onclick = runRobotQueue;
+    }
+
+    function runRobotQueue() {
+      if (state.robotRunning || state.robotQueue.length === 0) return;
+      const lv = ROBOT_LEVELS[state.robotLevel];
+      resetRobotPos();
+      state.robotRunning = true;
+      const dirs = [[0,-1], [1,0], [0,1], [-1,0]];
+      let stepIdx = 0;
+
+      function nextStep() {
+        if (state.currentSlide !== 13) { state.robotRunning = false; return; }
+        if (stepIdx >= state.robotQueue.length) {
+          state.robotRunning = false;
+          state.robotActiveCmd = -1;
+          if (state.robotPos.x === lv.goal.x && state.robotPos.y === lv.goal.y) {
+            state.robotWonLevels.add(lv.id);
+            playSfx("correct");
+            awardXP("robot_lv" + lv.id, 25, "Menaklukkan Robot Challenge Level " + lv.id);
+            if (lv.id === 1) earnStamp("m5");
+          } else {
+            playSfx("wrong");
+            toast("Belum sampai kristal energi. Tambahkan atau perbaiki instruksi!", "warning");
+          }
+          renderSlide();
+          return;
+        }
+        const cmd = state.robotQueue[stepIdx];
+        state.robotActiveCmd = stepIdx;
+        if (cmd === "KIRI") state.robotPos.dir = (state.robotPos.dir + 3) % 4;
+        else if (cmd === "KANAN") state.robotPos.dir = (state.robotPos.dir + 1) % 4;
+        else if (cmd === "MAJU") {
+          const nx = state.robotPos.x + dirs[state.robotPos.dir][0];
+          const ny = state.robotPos.y + dirs[state.robotPos.dir][1];
+          const hitWall = nx < 0 || nx > 4 || ny < 0 || ny > 4 || lv.walls.includes(nx + "," + ny);
+          if (hitWall) {
+            playSfx("wrong");
+            toast("Ups! ALGO menabrak dinding/virus di langkah " + (stepIdx + 1) + ".", "error");
+            state.robotRunning = false;
+            state.robotActiveCmd = -1;
+            renderSlide();
+            return;
+          }
+          state.robotPos.x = nx;
+          state.robotPos.y = ny;
+          state.robotTrail.push(nx + "," + ny);
+        }
+        playSfx("step");
+        renderSlide();
+        if (state.robotPos.x === lv.goal.x && state.robotPos.y === lv.goal.y) {
+          stepIdx = state.robotQueue.length;
+        } else {
+          stepIdx++;
+        }
+        setTimeout(nextStep, 340);
+      }
+      nextStep();
+    }
+
+    /* --- SLIDE 14: ALGORITMA PERULANGAN --- */
+    function buildLoopViewData(mode, n) {
+      const logs = [];
+      if (mode === "FOR") {
+        for (let i = 1; i <= n; i++) logs.push("Putaran i=" + i + " → OUTPUT: \"Misi ke-" + i + " siap!\"");
+      } else {
+        let bat = 0;
+        let step = 0;
+        while (bat < 100 && step < n) {
+          bat = Math.min(100, bat + 25);
+          step++;
+          logs.push("WHILE baterai < 100 (langkah " + step + ") → Mengisi jadi " + bat + "%");
+        }
+        if (bat >= 100) logs.push("Kondisi berhenti: baterai sudah 100%! ✅");
+      }
+      const codeHtml = mode === "FOR"
+        ? `<span class="kw">FOR</span> i ← <span class="num">1</span> <span class="kw">TO</span> <span class="num">${n}</span> <span class="kw">DO</span>\n  <span class="fn">OUTPUT</span> <span class="str">"Misi ke-"</span> + i\n<span class="kw">END FOR</span>`
+        : `baterai ← <span class="num">0</span>\n<span class="kw">WHILE</span> baterai &lt; <span class="num">100</span> <span class="kw">DO</span>\n  baterai ← baterai + <span class="num">25</span>\n<span class="kw">END WHILE</span>`;
+      return { logsText: logs.join("\n"), codeHtml };
+    }
+
+    function renderSlide14(el) {
+      const n = state.loopCount;
+      const view = buildLoopViewData(state.loopMode, n);
+      el.innerHTML = `
+        <div class="holo-card">
+          <span class="slide-kicker">🔁 MISI 5 • PERULANGAN</span>
+          <h2 class="slide-title">Algoritma Perulangan: FOR &amp; WHILE</h2>
+          <div class="row-wrap mt-2">
+            <button class="btn-3d btn-sm ${state.loopMode === "FOR" ? "btn-mint" : "btn-slate"}" id="btn-loop-for">🔁 FOR (Jumlah Pasti)</button>
+            <button class="btn-3d btn-sm ${state.loopMode === "WHILE" ? "btn-purple" : "btn-slate"}" id="btn-loop-while">⚡ WHILE (Bersyarat)</button>
+          </div>
+          <div class="grid-2 mt-3">
+            <div class="sub-card">
+              <label class="field-label" for="loop-range">Jumlah Iterasi: <strong id="loop-val" style="color:#67e8f9;">${n}</strong></label>
+              <input id="loop-range" type="range" min="1" max="6" value="${n}" style="width:100%; accent-color:#c084fc;" />
+              <div class="code-box mt-2" id="loop-code">${view.codeHtml}</div>
+            </div>
+            <div class="sub-card sub-card-mint">
+              <h3 style="font-family:var(--font-display); font-size:0.88rem; color:#6ee7b7;">📜 Jejak Eksekusi:</h3>
+              <div class="code-box mt-1" id="loop-logs" style="font-size:0.8rem;">${view.logsText}</div>
+            </div>
+          </div>
+          <div class="row-wrap mt-3">
+            <button class="btn-3d btn-sm" id="btn-s14-next">✍️ Lanjut Praktik Mandiri ➡</button>
+          </div>
+        </div>
+      `;
+      document.getElementById("btn-loop-for").onclick = () => { state.loopMode = "FOR"; playSfx("click"); renderSlide(); };
+      document.getElementById("btn-loop-while").onclick = () => { state.loopMode = "WHILE"; playSfx("click"); renderSlide(); };
+      document.getElementById("loop-range").oninput = (e) => {
+        state.loopCount = Number(e.target.value);
+        // Perbarui tampilan di tempat agar sentuhan slider tidak terputus
+        const nextView = buildLoopViewData(state.loopMode, state.loopCount);
+        document.getElementById("loop-val").textContent = state.loopCount;
+        document.getElementById("loop-code").innerHTML = nextView.codeHtml;
+        document.getElementById("loop-logs").textContent = nextView.logsText;
+        awardXP("loop_sim", 10, "Mencoba simulator perulangan");
+      };
+      document.getElementById("btn-s14-next").onclick = () => goToSlide(15, true);
+    }
+
+    /* --- SLIDE 15: PRAKTIK MANDIRI --- */
+    function renderSlide15(el) {
+      el.innerHTML = `
+        <div class="holo-card">
+          <span class="slide-kicker">✍️ PRAKTIK MANDIRI</span>
+          <h2 class="slide-title">Buat Pseudocode Rata-Rata 3 Nilai</h2>
+          <p class="small">Tuliskan pseudocode untuk menerima 3 nilai (<code>a</code>, <code>b</code>, <code>c</code>), menghitung rata-ratanya <code>(a + b + c) / 3</code>, lalu menampilkan hasilnya.</p>
+          <textarea id="practice-ta" class="field-textarea mt-2" rows="6">${esc(state.practiceCode)}</textarea>
+          <div class="row-wrap mt-2">
+            <button class="btn-3d btn-mint btn-sm" id="btn-check-prac">✅ Uji &amp; Periksa</button>
+            <button class="btn-3d btn-gold btn-sm" id="btn-sample-prac">💡 Lihat Contoh Benar</button>
+          </div>
+          ${state.practiceResult ? `
+            <div class="sub-card ${state.practiceResult.ok ? "sub-card-mint" : "sub-card-rose"} mt-2">
+              <strong>${state.practiceResult.title}</strong>
+              <p class="small mt-1">${state.practiceResult.msg}</p>
+            </div>
+          ` : ""}
+        </div>
+      `;
+      const ta = document.getElementById("practice-ta");
+      ta.oninput = () => { state.practiceCode = ta.value; };
+      document.getElementById("btn-sample-prac").onclick = () => {
+        state.practiceCode = "START\nINPUT a, b, c\nrata ← (a + b + c) / 3\nOUTPUT rata\nEND";
+        state.practiceResult = {
+          ok: true,
+          title: "💡 Contoh Jawaban Benar",
+          msg: "Perhatikan urutan START, INPUT tiga nilai, rumus penjumlahan dibagi 3, OUTPUT hasil, dan END.",
+        };
+        playSfx("click");
+        renderSlide();
+      };
+      document.getElementById("btn-check-prac").onclick = () => {
+        const raw = (state.practiceCode || "").trim();
+        const up = raw.toUpperCase();
+        const missing = [];
+        if (!/\bSTART\b|\bMULAI\b/.test(up)) missing.push("START");
+        if (!/\bINPUT\b|\bBACA\b|\bREAD\b/.test(up)) missing.push("INPUT");
+        if (!(/(\+|PLUS)/.test(up) && /\/\s*3\b/.test(up))) missing.push("rumus rata-rata (a + b + c) / 3");
+        if (!/\bOUTPUT\b|\bPRINT\b|\bDISPLAY\b|\bTAMPIL/.test(up)) missing.push("OUTPUT");
+        if (!/\bEND\b|\bSELESAI\b/.test(up)) missing.push("END");
+
+        if (missing.length === 0) {
+          state.practiceResult = {
+            ok: true,
+            title: "✅ Pseudocode Valid!",
+            msg: "Hebat! Pseudocode sudah mencakup START, INPUT, proses rata-rata dibagi 3, OUTPUT, dan END. Contoh uji: (80 + 90 + 70) / 3 = 80.",
+          };
+          playSfx("correct");
+          awardXP("prac_avg", 25, "Menyusun pseudocode rata-rata 3 nilai");
+        } else {
+          state.practiceResult = {
+            ok: false,
+            title: "⚠️ Masih Ada yang Kurang",
+            msg: "Tambahkan bagian berikut agar logikanya lengkap: " + missing.join(", ") + ".",
+          };
+          playSfx("wrong");
+        }
+        renderSlide();
+      };
+    }
+
+    /* --- SLIDE 16: MINI GAME SUSUN KODE (DRAG, KETUK-TUKAR & TOMBOL) --- */
+    let dragSrcIdx = null;
+    function renderSlide16(el) {
+      const puz = DRAG_PUZZLES[state.dragPuzzleIdx];
+      const order = state.dragOrders[state.dragPuzzleIdx];
+      const isSolved = state.dragSolved.has(puz.id);
+      el.innerHTML = `
+        <div class="holo-card">
+          <div class="row-wrap" style="justify-content:space-between;">
+            <div>
+              <span class="slide-kicker">🧩 MINI GAME • SUSUN KODE</span>
+              <h2 class="slide-title">Urutkan Potongan Pseudocode!</h2>
+            </div>
+            <div class="row-wrap">
+              ${DRAG_PUZZLES.map((p, i) => `
+                <button class="btn-3d btn-sm ${i === state.dragPuzzleIdx ? "btn-mint" : "btn-slate"}" data-pidx="${i}">
+                  Puzzle ${i + 1} ${state.dragSolved.has(p.id) ? "✅" : ""}
+                </button>
+              `).join("")}
+            </div>
+          </div>
+          <p class="small mt-1"><strong>${puz.title}:</strong> Seret baris di komputer, atau di <strong>HP / PID</strong> cukup <strong>ketuk dua baris untuk menukar</strong> posisinya (atau pakai tombol <strong>▲ / ▼</strong>).</p>
+          ${state.swapSelectedIdx !== null ? `<div class="pill pill-gold mt-1">Baris #${state.swapSelectedIdx + 1} dipilih — ketuk baris tujuan untuk menukar!</div>` : ""}
+          <div class="drag-list" id="drag-list">
+            ${order.map((line, idx) => `
+              <div class="drag-item ${isSolved ? "correct-pos" : ""} ${state.swapSelectedIdx === idx ? "selected-swap" : ""}" draggable="true" data-didx="${idx}">
+                <span><strong style="color:#67e8f9;">${idx + 1}.</strong> ${esc(line)}</span>
+                <div class="drag-controls">
+                  <button class="icon-btn" data-move-up="${idx}" ${idx === 0 ? "disabled" : ""} title="Geser ke atas">▲</button>
+                  <button class="icon-btn" data-move-dn="${idx}" ${idx === order.length - 1 ? "disabled" : ""} title="Geser ke bawah">▼</button>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+          <div class="row-wrap mt-3">
+            <button class="btn-3d btn-mint btn-sm" id="btn-drag-check">✅ Periksa Urutan</button>
+            <button class="btn-3d btn-slate btn-sm" id="btn-drag-reset">↻ Acak Ulang</button>
+          </div>
+        </div>
+      `;
+      el.querySelectorAll("[data-pidx]").forEach((btn) => {
+        btn.onclick = () => {
+          state.dragPuzzleIdx = Number(btn.getAttribute("data-pidx"));
+          state.swapSelectedIdx = null;
+          renderSlide();
+        };
+      });
+      const swap = (a, b) => {
+        const arr = state.dragOrders[state.dragPuzzleIdx];
+        const tmp = arr[a]; arr[a] = arr[b]; arr[b] = tmp;
+        state.swapSelectedIdx = null;
+        playSfx("step");
+        renderSlide();
+      };
+      el.querySelectorAll("[data-move-up]").forEach((b) => {
+        b.onclick = (e) => {
+          e.stopPropagation();
+          const i = Number(b.getAttribute("data-move-up"));
+          if (i > 0) swap(i, i - 1);
+        };
+      });
+      el.querySelectorAll("[data-move-dn]").forEach((b) => {
+        b.onclick = (e) => {
+          e.stopPropagation();
+          const i = Number(b.getAttribute("data-move-dn"));
+          if (i < order.length - 1) swap(i, i + 1);
+        };
+      });
+      el.querySelectorAll(".drag-item").forEach((item) => {
+        // Mode Ketuk-untuk-Tukar (optimal untuk jari & stylus PID/HP)
+        item.addEventListener("click", () => {
+          const idx = Number(item.getAttribute("data-didx"));
+          if (state.swapSelectedIdx === null) {
+            state.swapSelectedIdx = idx;
+            playSfx("click");
+            renderSlide();
+          } else if (state.swapSelectedIdx === idx) {
+            state.swapSelectedIdx = null;
+            renderSlide();
+          } else {
+            swap(state.swapSelectedIdx, idx);
+          }
+        });
+        // Mode Drag & Drop (mouse desktop)
+        item.addEventListener("dragstart", () => { dragSrcIdx = Number(item.getAttribute("data-didx")); });
+        item.addEventListener("dragover", (e) => { e.preventDefault(); item.classList.add("over"); });
+        item.addEventListener("dragleave", () => { item.classList.remove("over"); });
+        item.addEventListener("drop", (e) => {
+          e.preventDefault();
+          item.classList.remove("over");
+          const dst = Number(item.getAttribute("data-didx"));
+          if (dragSrcIdx !== null && dragSrcIdx !== dst) swap(dragSrcIdx, dst);
+          dragSrcIdx = null;
+        });
+      });
+      document.getElementById("btn-drag-reset").onclick = () => {
+        state.dragOrders[state.dragPuzzleIdx] = [...puz.initialOrder];
+        state.dragSolved.delete(puz.id);
+        state.swapSelectedIdx = null;
+        renderSlide();
+      };
+      document.getElementById("btn-drag-check").onclick = () => {
+        state.swapSelectedIdx = null;
+        const ok = order.every((ln, i) => ln === puz.correctOrder[i]);
+        if (ok) {
+          state.dragSolved.add(puz.id);
+          playSfx("correct");
+          awardXP("drag_" + puz.id, 20, "Menyusun " + puz.title);
+          toast("🎉 Urutan pseudocode benar semua!", "success");
+        } else {
+          playSfx("wrong");
+          toast("Masih ada baris yang belum tepat posisinya. Cek START, INPUT, proses, OUTPUT, dan END!", "error");
+        }
+        renderSlide();
+      };
+    }
+
+    /* --- SLIDE 17: TEBAK OUTPUT --- */
+    function renderSlide17(el) {
+      el.innerHTML = `
+        <div class="holo-card">
+          <span class="slide-kicker">🔮 TEBAK OUTPUT</span>
+          <h2 class="slide-title">Prediksi Hasil Eksekusi Algoritma!</h2>
+          <div class="grid-3 mt-2">
+            ${GUESS_QUESTIONS.map((q, qi) => {
+              const picked = state.guessAnswers[q.id];
+              const answered = picked !== undefined;
+              return `
+                <div class="sub-card">
+                  <h3 style="font-family:var(--font-display); font-size:0.85rem; color:#67e8f9;">Tantangan ${qi + 1}</h3>
+                  <div class="code-box mt-1" style="font-size:0.78rem; padding:0.65rem;">${esc(q.code)}</div>
+                  <div style="display:flex; flex-direction:column; gap:0.4rem; margin-top:0.65rem;">
+                    ${q.options.map((op, oi) => {
+                      let cls = "";
+                      if (answered) {
+                        if (oi === q.correct) cls = "is-right";
+                        else if (oi === picked) cls = "is-wrong";
+                      }
+                      return `<button class="quiz-opt ${cls}" style="padding:0.5rem 0.7rem; font-size:0.82rem;" data-gid="${q.id}" data-gopt="${oi}" ${answered ? "disabled" : ""}>
+                        <span class="opt-key">${["A","B","C","D"][oi]}</span><span>${esc(op)}</span>
+                      </button>`;
+                    }).join("")}
+                  </div>
+                  ${answered ? `<div class="muted mt-1" style="color:${picked === q.correct ? "#6ee7b7" : "#fde68a"};">💡 ${q.trace}</div>` : ""}
+                </div>
+              `;
+            }).join("")}
+          </div>
+          <div class="row-wrap mt-3">
+            <button class="btn-3d btn-rose" id="btn-to-boss">👑 Hadapi FINAL BOSS (Kuis 10 Soal) ➡</button>
+          </div>
+        </div>
+      `;
+      el.querySelectorAll("[data-gid]").forEach((btn) => {
+        btn.onclick = () => {
+          const gid = btn.getAttribute("data-gid");
+          const oi = Number(btn.getAttribute("data-gopt"));
+          const q = GUESS_QUESTIONS.find((x) => x.id === gid);
+          state.guessAnswers[gid] = oi;
+          if (oi === q.correct) {
+            playSfx("correct");
+            awardXP("guess_" + gid, 15, "Menebak output dengan tepat");
+          } else {
+            playSfx("wrong");
+          }
+          saveLocal();
+          renderSlide();
+        };
+      });
+      document.getElementById("btn-to-boss").onclick = () => goToSlide(18, true);
+    }
+
+    /* --- SLIDE 18: FINAL BOSS - KUIS 10 SOAL --- */
+    function renderSlide18(el) {
+      const qs = getQuizStats();
+      const bossHp = Math.max(0, 100 - qs.correct * 10);
+      el.innerHTML = `
+        <div class="holo-card">
+          <div class="row-wrap" style="justify-content:space-between;">
+            <div>
+              <span class="slide-kicker">👑 FINAL BOSS • EVALUASI</span>
+              <h2 class="slide-title">Ujian Master Algoritma (10 Soal)</h2>
+            </div>
+            <div class="row-wrap">
+              <span class="pill pill-gold">Nilai: ${qs.score} / 100</span>
+              <button class="btn-3d btn-slate btn-sm" id="btn-quiz-retry">↻ Ulangi Kuis</button>
+            </div>
+          </div>
+
+          <div class="sub-card sub-card-rose mt-2">
+            <div class="row-wrap" style="justify-content:space-between; margin-bottom:0.35rem;">
+              <strong style="font-family:var(--font-display); font-size:0.82rem; color:#fecdd3;">👾 VIRUS BUGZILLA • Energi: ${bossHp}%</strong>
+              <span class="muted">Terjawab: ${qs.answered}/10 • Benar: ${qs.correct}</span>
+            </div>
+            <div class="boss-bar-wrap"><div class="boss-bar-fill" style="width:${bossHp}%;"></div></div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:0.85rem; margin-top:1rem;">
+            ${QUIZ_QUESTIONS.map((q, qi) => {
+              const picked = state.quizAnswers[qi];
+              const answered = picked !== undefined;
+              return `
+                <div class="sub-card">
+                  <div style="font-weight:700; font-size:0.92rem; color:#f8fafc; white-space:pre-line;">${qi + 1}. ${esc(q.q)}</div>
+                  <div class="grid-2 mt-1" style="gap:0.5rem;">
+                    ${q.opts.map((op, oi) => {
+                      let cls = "";
+                      if (answered) {
+                        if (oi === q.ans) cls = "is-right";
+                        else if (oi === picked) cls = "is-wrong";
+                      }
+                      return `<button class="quiz-opt ${cls}" data-qidx="${qi}" data-qopt="${oi}" ${answered ? "disabled" : ""}>
+                        <span class="opt-key">${["A","B","C","D"][oi]}</span><span>${esc(op)}</span>
+                      </button>`;
+                    }).join("")}
+                  </div>
+                  ${answered ? `<div class="muted mt-1" style="color:${picked === q.ans ? "#6ee7b7" : "#fda4af"}; font-weight:600;">
+                    ${picked === q.ans ? "✅ Benar (+10 poin)! " : "❌ Kurang tepat. "} ${esc(q.exp)}
+                  </div>` : ""}
+                </div>
+              `;
+            }).join("")}
+          </div>
+
+          <div class="row-wrap mt-3">
+            <button class="btn-3d btn-mint btn-lg" id="btn-to-reward">🏆 Lihat Skor, Lencana &amp; Paspor Hijau ➡</button>
+          </div>
+        </div>
+      `;
+      el.querySelectorAll("[data-qidx]").forEach((btn) => {
+        btn.onclick = () => {
+          const qi = Number(btn.getAttribute("data-qidx"));
+          const oi = Number(btn.getAttribute("data-qopt"));
+          state.quizAnswers[qi] = oi;
+          if (oi === QUIZ_QUESTIONS[qi].ans) {
+            playSfx("correct");
+            awardXP("quiz_" + qi, 10, "Jawaban kuis #" + (qi + 1) + " benar");
+          } else {
+            playSfx("wrong");
+          }
+          const newQs = getQuizStats();
+          if (newQs.answered === 10) {
+            earnStamp("boss");
+            upsertMyLeaderboard();
+          }
+          saveLocal();
+          renderSlide();
+        };
+      });
+      document.getElementById("btn-quiz-retry").onclick = () => {
+        openConfirm("Ulangi Kuis Final Boss?", "Semua jawaban kuis akan dikosongkan agar kamu bisa mencoba ulang.", () => {
+          state.quizAnswers = {};
+          saveLocal();
+          renderSlide();
+          toast("Kuis siap diulang! Semangat!", "info");
+        });
+      };
+      document.getElementById("btn-to-reward").onclick = () => { upsertMyLeaderboard(); goToSlide(19, true); };
+    }
+
+    /* --- SLIDE 19: REWARD, PASPOR HIJAU DIGITAL & PAPAN SKOR --- */
+    function renderSlide19(el) {
+      upsertMyLeaderboard();
+      const qs = getQuizStats();
+      const sc = countStamps();
+      const b = getBadgeInfo(qs.score, sc);
+      el.innerHTML = `
+        <div class="holo-card">
+          <span class="slide-kicker">🏆 REWARD • RUANG PENGHARGAAN</span>
+          <h2 class="slide-title">Hasil Petualangan &amp; Paspor Hijau</h2>
+
+          <div class="grid-3 mt-2">
+            <div class="sub-card sub-card-gold" style="text-align:center;">
+              <div class="muted">NILAI FINAL BOSS</div>
+              <div style="font-family:var(--font-display); font-size:2.4rem; font-weight:900; color:#fde68a;">${qs.score}</div>
+              <div class="small">Benar ${qs.correct} dari 10 soal</div>
+            </div>
+            <div class="sub-card sub-card-purple" style="text-align:center;">
+              <div style="font-size:2.2rem;">${b.icon}</div>
+              <div style="font-family:var(--font-display); font-size:0.98rem; font-weight:800; color:${b.color};">${b.name}</div>
+              <div class="small">Total XP: ${state.points}</div>
+            </div>
+            <div class="sub-card sub-card-mint" style="text-align:center;">
+              <div class="muted">STEMPEL PASPOR</div>
+              <div style="font-family:var(--font-display); font-size:2.4rem; font-weight:900; color:#6ee7b7;">${sc}/6</div>
+              <div class="small">${sc === 6 ? "Semua stempel lengkap! 🎉" : "Selesaikan misi untuk melengkapi"}</div>
+            </div>
+          </div>
+
+          <!-- PASPOR HIJAU DIGITAL -->
+          <div class="passport-card mt-3">
+            <div class="passport-head">
+              <div>
+                <div style="font-family:var(--font-display); font-weight:900; font-size:1.05rem; color:#065f46;">🛂 PASPOR HIJAU DIGITAL</div>
+                <div style="font-size:0.8rem; color:#047857;">${esc(SCHOOL_INFO.schoolName)} • Guru: ${esc(SCHOOL_INFO.teacherName)}</div>
+              </div>
+              <div style="text-align:right; font-size:0.82rem;">
+                <div><strong>${esc(state.studentName)}</strong> (${esc(state.studentClass)})</div>
+                <div style="color:#0f766e;">Lencana: <strong>${b.name}</strong></div>
+              </div>
+            </div>
+            <div class="passport-stamps">
+              ${STAMP_LIST.map((st) => {
+                const earned = !!state.stamps[st.key];
+                return `
+                  <div class="stamp-slot ${earned ? "earned" : ""}">
+                    <div style="font-size:1.6rem;">${earned ? st.icon : "🔒"}</div>
+                    <div>${st.title}</div>
+                    <div style="font-weight:500; font-size:0.68rem;">${earned ? st.sub + " • SAH" : "Belum diperoleh"}</div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+
+          <div class="row-wrap mt-2">
+            <button class="btn-3d btn-mint btn-sm" id="btn-copy-score">📋 Salin Ringkasan Skor</button>
+            <button class="btn-3d btn-sm" id="btn-to-reflect">🌟 Lanjut ke Refleksi &amp; Penutup ➡</button>
+          </div>
+
+          <!-- PAPAN SKOR LOKAL -->
+          <div class="sub-card mt-3">
+            <div class="row-wrap" style="justify-content:space-between; margin-bottom:0.5rem;">
+              <h3 style="font-family:var(--font-display); font-size:0.95rem; color:#67e8f9;">🏅 Papan Skor Kelas (Luring / Peramban Ini)</h3>
+              <span class="muted">Tersimpan otomatis di perangkat</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>#</th><th>Nama</th><th>Kelas</th><th>Nilai Kuis</th><th>XP</th><th>Lencana</th></tr></thead>
+                <tbody>
+                  ${state.leaderboard.slice(0, 10).map((row, idx) => `
+                    <tr style="${row.me ? "background:rgba(16,185,129,0.2);" : ""}">
+                      <td><strong>${idx === 0 ? "🥇" : idx === 1 ? "🥈" : idx === 2 ? "🥉" : idx + 1}</strong></td>
+                      <td><strong>${esc(row.name)}</strong>${row.me ? " (Kamu)" : ""}</td>
+                      <td>${esc(row.className)}</td>
+                      <td><strong>${row.quizScore}</strong></td>
+                      <td>${row.points}</td>
+                      <td>${esc(row.badge)}</td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+      document.getElementById("btn-copy-score").onclick = () => {
+        const txt = "HASIL ALGO ADVENTURE - " + SCHOOL_INFO.schoolName +
+          "\nNama: " + state.studentName + " (" + state.studentClass + ")" +
+          "\nGuru: " + SCHOOL_INFO.teacherName +
+          "\nNilai Final Boss: " + qs.score + "/100 (" + qs.correct + "/10 benar)" +
+          "\nTotal XP: " + state.points + " | Stempel: " + sc + "/6" +
+          "\nLencana: " + b.name;
+        const ok = copyTextFallback(txt);
+        if (ok) toast("Ringkasan skor berhasil disalin!", "success");
+        else toast("Gagal menyalin otomatis. Catat skor kamu secara manual.", "warning");
+      };
+      document.getElementById("btn-to-reflect").onclick = () => goToSlide(20, true);
+    }
+
+    /* --- SLIDE 20: REFLEKSI & PENUTUP --- */
+    function renderSlide20(el) {
+      const qs = [
+        { k: "r1", t: "Saya memahami pengertian dan fungsi algoritma." },
+        { k: "r2", t: "Saya bisa membedakan algoritma yang baik dan salah." },
+        { k: "r3", t: "Saya paham struktur dasar pseudocode (START–END)." },
+        { k: "r4", t: "Belajar Informatika dengan ALGO terasa menyenangkan!" },
+      ];
+      el.innerHTML = `
+        <div class="holo-card">
+          <span class="slide-kicker">🌟 REFLEKSI &amp; PENUTUP</span>
+          <h2 class="slide-title">Terima Kasih, Penjelajah Digital!</h2>
+          <div class="grid-2 mt-2">
+            <div class="sub-card">
+              <h3 style="font-family:var(--font-display); font-size:0.92rem; color:#67e8f9;">⭐ Refleksi Belajar Mandiri</h3>
+              <div style="display:flex; flex-direction:column; gap:0.65rem; margin-top:0.6rem;">
+                ${qs.map((item) => `
+                  <div>
+                    <div class="small">${item.t}</div>
+                    <div>
+                      ${[1,2,3,4,5].map((st) => `
+                        <button class="star-btn ${state.refRatings[item.k] >= st ? "on" : ""}" data-rk="${item.k}" data-rv="${st}" aria-label="${st} bintang">★</button>
+                      `).join("")}
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
+              <label class="field-label mt-2" for="ref-note">Hal baru paling seru yang kamu pelajari hari ini:</label>
+              <textarea id="ref-note" class="field-textarea" style="font-family:var(--font-body); min-height:76px;" placeholder="Contoh: Aku jadi tahu cara menyusun pseudocode dengan rapi!">${esc(state.refNote)}</textarea>
+              <button class="btn-3d btn-mint btn-sm mt-2" id="btn-save-ref">💾 Simpan Refleksi</button>
+            </div>
+
+            <div class="sub-card sub-card-purple" style="display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:0.6rem;">
+              ${renderAlgoSvg(true)}
+              <div style="font-weight:700; color:#f5d0fe;">
+                "Kota Digital kembali pulih berkat logikamu yang hebat, ${esc(state.studentName)}! Teruslah berlatih memecahkan masalah langkah demi langkah."
+              </div>
+              <div class="sub-card mt-1" style="width:100%; text-align:left; font-size:0.84rem;">
+                <strong>Kesimpulan Utama:</strong>
+                <ul class="mt-1">
+                  <li>Algoritma = langkah logis, jelas, berhingga, dan efektif.</li>
+                  <li>Pseudocode = penulisan algoritma sederhana (START, INPUT, PROCESS, OUTPUT, END).</li>
+                  <li>Logika dasar pemrograman meliputi sekuensial, percabangan (IF–ELSE), dan perulangan (FOR–WHILE).</li>
+                </ul>
+              </div>
+              <div class="muted">${esc(SCHOOL_INFO.teacherName)} • ${esc(SCHOOL_INFO.schoolName)}</div>
+              <div class="row-wrap mt-1" style="justify-content:center;">
+                <button class="btn-3d btn-sm" id="btn-back-map">🗺️ Peta Misi</button>
+                <button class="btn-3d btn-rose btn-sm" id="btn-restart-all">↻ Ulangi Petualangan</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+      el.querySelectorAll("[data-rk]").forEach((btn) => {
+        btn.onclick = () => {
+          state.refRatings[btn.getAttribute("data-rk")] = Number(btn.getAttribute("data-rv"));
+          playSfx("step");
+          saveLocal();
+          renderSlide();
+        };
+      });
+      document.getElementById("ref-note").oninput = (e) => { state.refNote = e.target.value; };
+      document.getElementById("btn-save-ref").onclick = () => {
+        saveLocal();
+        playSfx("correct");
+        awardXP("ref_saved", 15, "Mengisi refleksi pembelajaran");
+        toast("Refleksi tersimpan! Terima kasih.", "success");
+      };
+      document.getElementById("btn-back-map").onclick = () => goToSlide(3, true);
+      document.getElementById("btn-restart-all").onclick = () => {
+        openConfirm("Ulangi Dari Awal?", "Progres misi, stempel, dan jawaban kuis pada sesi ini akan direset.", () => {
+          state.points = 0;
+          state.awardedKeys = new Set();
+          state.visitedSlides = new Set([1]);
+          state.stamps = { m1: false, m2: false, m3: false, m4: false, m5: false, boss: false };
+          state.dailyDoneIds = new Set();
+          state.flippedCiri = new Set();
+          state.detectiveSolved = new Set();
+          state.detectiveFeedback = {};
+          state.matchedStruct = new Set();
+          state.robotWonLevels = new Set();
+          state.robotQueue = [];
+          state.dragSolved = new Set();
+          state.dragOrders = DRAG_PUZZLES.map((p) => [...p.initialOrder]);
+          state.guessAnswers = {};
+          state.quizAnswers = {};
+          state.practiceResult = null;
+          state.refRatings = { r1: 0, r2: 0, r3: 0, r4: 0 };
+          state.refNote = "";
+          try { localStorage.removeItem(PROGRESS_KEY); } catch (_) {}
+          goToSlide(1, true);
+          toast("Petualangan baru dimulai!", "info");
+        });
+      };
+    }
+
+    /* =====================================================================
+       INISIALISASI KONTROL GLOBAL & STARTUP APLIKASI
+       ===================================================================== */
+    function initGlobalControls() {
+      document.getElementById("btn-home").onclick = () => { playSfx("click"); goToSlide(1, true); };
+      document.getElementById("btn-map").onclick = () => { playSfx("click"); goToSlide(3, true); };
+      document.getElementById("btn-prev").onclick = () => { playSfx("click"); goToSlide(state.currentSlide - 1, true); };
+      document.getElementById("btn-next").onclick = () => { playSfx("click"); goToSlide(state.currentSlide + 1, true); };
+
+      document.getElementById("btn-repeat-voice").onclick = () => {
+        state.hasInteracted = true;
+        state.voiceEnabled = true;
+        updateHud();
+        const meta = SLIDES_META[state.currentSlide - 1];
+        if (meta) speakText(meta.narration, true);
+      };
+
+      document.getElementById("btn-voice-toggle").onclick = () => {
+        state.hasInteracted = true;
+        state.voiceEnabled = !state.voiceEnabled;
+        if (!state.voiceEnabled) {
+          stopSpeech();
+          toast("🔇 Suara ALGO dinonaktifkan.", "info");
+        } else {
+          const meta = SLIDES_META[state.currentSlide - 1];
+          if (meta) speakText(meta.narration, true);
+          toast("🔊 Suara ALGO diaktifkan.", "success");
+        }
+        updateHud();
+      };
+
+      document.getElementById("btn-sfx-toggle").onclick = () => {
+        state.sfxEnabled = !state.sfxEnabled;
+        updateHud();
+        if (state.sfxEnabled) playSfx("click");
+      };
+
+      document.getElementById("btn-pid-toggle").onclick = () => {
+        state.pidMode = !state.pidMode;
+        playSfx("click");
+        updateHud();
+        saveLocal();
+        toast(state.pidMode ? "🖥️ Mode PID aktif: teks & tombol diperbesar untuk layar kelas." : "Mode tampilan standar diaktifkan.", "info");
+      };
+
+      document.getElementById("btn-fullscreen").onclick = () => {
+        try {
+          const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+          if (!isFs) {
+            const el = document.documentElement;
+            const req = el.requestFullscreen || el.webkitRequestFullscreen;
+            if (req) {
+              Promise.resolve(req.call(el)).catch(() => {
+                toast("Layar penuh dibatasi peramban. Gunakan tombol layar penuh bawaan PID / F11.", "warning");
+              });
+            } else {
+              toast("Peramban ini tidak mendukung tombol layar penuh otomatis.", "warning");
+            }
+          } else {
+            const ex = document.exitFullscreen || document.webkitExitFullscreen;
+            if (ex) Promise.resolve(ex.call(document)).catch(() => {});
+          }
+        } catch (_) {
+          toast("Gunakan tombol layar penuh bawaan PID / F11.", "warning");
+        }
+      };
+
+      document.addEventListener("fullscreenchange", updateHud);
+      document.addEventListener("webkitfullscreenchange", updateHud);
+
+      // Kontrol modal konfirmasi kustom
+      document.getElementById("modal-cancel").onclick = closeConfirm;
+      document.getElementById("modal-ok").onclick = () => {
+        const cb = modalCallback;
+        closeConfirm();
+        if (typeof cb === "function") cb();
+      };
+      document.getElementById("confirm-modal").addEventListener("click", (e) => {
+        if (e.target.id === "confirm-modal") closeConfirm();
+      });
+
+      // Penyesuaian ukuran kanvas partikel saat layar diubah / diputar
+      window.addEventListener("resize", resizeFxCanvas);
+
+      // Navigasi tombol panah keyboard (diabaikan saat mengetik di input/textarea)
+      window.addEventListener("keydown", (e) => {
+        const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : "";
+        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+        if (e.key === "ArrowRight" && state.currentSlide < 20) {
+          playSfx("click");
+          goToSlide(state.currentSlide + 1, true);
+        } else if (e.key === "ArrowLeft" && state.currentSlide > 1) {
+          playSfx("click");
+          goToSlide(state.currentSlide - 1, true);
+        }
+      });
+
+      // Aktifkan salam suara tertunda pada sentuhan/klik pertama jika autoplay diblokir
+      document.addEventListener("pointerdown", (e) => {
+        if (!state.hasInteracted && state.pendingSpeak && state.voiceEnabled && state.currentSlide === 1) {
+          if (!e.target.closest("button, input, textarea, select")) {
+            state.hasInteracted = true;
+            speakText(state.pendingSpeak, false);
+          }
+        }
+      }, { once: false });
+    }
+
+    window.onload = function () {
+      try {
+        loadLocal();
+        resizeFxCanvas();
+        startFxLoop();
+        initGlobalControls();
+        renderSlide();
+        updateHud();
+
+        // Persiapan suara bahasa Indonesia (tidak berulang/loop)
+        const greet = SLIDES_META[0].narration;
+        document.getElementById("algo-caption").textContent = greet;
+        state.pendingSpeak = greet;
+
+        if ("speechSynthesis" in window) {
+          window.speechSynthesis.getVoices();
+          window.speechSynthesis.onvoiceschanged = () => { window.speechSynthesis.getVoices(); };
+          if (!state.autoGreetDone && state.voiceEnabled) {
+            state.autoGreetDone = true;
+            setTimeout(() => {
+              if (!state.hasInteracted && state.currentSlide === 1 && state.voiceEnabled) {
+                speakText(greet, false);
+              }
+            }, 500);
+          }
+        }
+      } catch (err) {
+        const st = document.getElementById("slide-stage");
+        if (st) st.innerHTML = `<div class="holo-card"><h2>Gagal Memuat</h2><p class="lead">${esc(err && err.message ? err.message : err)}</p></div>`;
+      }
+    };
+  </script>
+</body>
+</html>
